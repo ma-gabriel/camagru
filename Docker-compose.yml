@@ -1,0 +1,64 @@
+services:
+
+  #----------------------------------------------------------------------------#
+  #                                  SERVER                                    #
+  #----------------------------------------------------------------------------#
+  # server:
+  #   image: server
+  #   build:
+  #     context: services/server/
+  #   volumes:
+  #     - server_volume:/var/npm-project
+  #     - node_modules_server:/var/npm-project/node_modules
+  #     - www:/var/www
+  #   networks:
+  #     - camagru
+  #   environment:
+  #     DATABASE_URL: postgresql://rooms_user:rooms_password@postgres_db:5432/rooms_db
+  #   env_file: "services/server/.env"
+  #   restart: "always"
+
+  #----------------------------------------------------------------------------#
+  #                                   NGINX                                    #
+  #----------------------------------------------------------------------------#
+  nginx:
+    image: nginx
+    build:
+      context: services/nginx/
+    ports:
+      - 8080:80
+    networks:
+      - camagru
+    restart: "always"
+
+  # #----------------------------------------------------------------------------#
+  # #                                   DB                                       #
+  # #----------------------------------------------------------------------------#
+  # postgres:
+  #   image: postgres:16
+  #   restart: unless-stopped
+  #   environment:
+  #     POSTGRES_USER: rooms_user
+  #     POSTGRES_PASSWORD: rooms_password
+  #     POSTGRES_DB: rooms_db
+  #   volumes:
+  #     - postgres_data:/var/lib/postgresql/data
+  #   networks:
+  #     - camagru
+  
+
+  #----------------------------------------------------------------------------#
+  #                                    VOLUMES                                 #
+  #----------------------------------------------------------------------------#
+
+volumes:
+  images:
+    driver: local
+    driver_opts:
+      device: ./bind_volumes/images
+      o: bind
+      type: none
+
+networks:
+  camagru:
+    driver: bridge
