@@ -8,8 +8,7 @@ all: build start
 
 .PHONY: build
 build:
-	mkdir -p built_data/www
-	mkdir -p built_data/db
+	mkdir -p data/images
 	$(DOCKER_COMPOSE) -f $(DOCKER_TARGET) build
 
 .PHONY: start
