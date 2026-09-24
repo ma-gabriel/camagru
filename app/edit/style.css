@@ -1,0 +1,627 @@
+/* =====================================
+   EDITOR PAGE
+===================================== */
+
+.editor-page {
+  width: 94%;
+  max-width: 1500px;
+
+  margin: 0 auto;
+
+  padding: 55px 0 100px;
+}
+
+/* =====================================
+   HEADER
+===================================== */
+
+.editor-header {
+  margin-bottom: 35px;
+
+  text-align: center;
+}
+
+.editor-label {
+  display: inline-block;
+
+  margin-bottom: 14px;
+
+  padding: 6px 12px;
+
+  background: var(--pink);
+
+  border: 3px solid var(--black);
+
+  border-radius: 8px;
+
+  font-size: 10px;
+  font-weight: bold;
+
+  box-shadow: 3px 3px 0 var(--black);
+
+  transform: rotate(-2deg);
+}
+
+.editor-header h1 {
+  margin-bottom: 10px;
+
+  font-size: clamp(38px, 6vw, 65px);
+
+  line-height: 0.95;
+
+  letter-spacing: -3px;
+
+  transform: rotate(0.5deg);
+}
+
+.editor-header h1::after {
+  content: " ✦";
+
+  color: var(--blue);
+
+  -webkit-text-stroke: 2px var(--black);
+}
+
+.editor-header p {
+  color: var(--gray);
+
+  font-size: 15px;
+}
+
+/* =====================================
+   WHITEBOARD
+===================================== */
+
+.editor-board {
+  position: relative;
+
+  width: 100%;
+  height: 750px;
+
+  display: grid;
+
+  grid-template-columns: minmax(0, 1fr) 145px;
+
+  background: radial-gradient(#dedede 1px, transparent 1px);
+
+  background-size: 18px 18px;
+
+  background-color: #ffffff;
+
+  border: 5px solid var(--black);
+
+  border-radius: 7px;
+
+  box-shadow:
+    10px 10px 0 var(--black),
+    17px 17px 0 rgba(0, 0, 0, 0.08);
+
+  transform: rotate(-0.2deg);
+
+  overflow: hidden;
+}
+
+/* =====================================
+   BOARD PINS
+===================================== */
+
+.board-pin {
+  position: absolute;
+
+  width: 22px;
+  height: 22px;
+
+  background: var(--pink);
+
+  border: 3px solid var(--black);
+
+  border-radius: 50%;
+
+  box-shadow: 2px 2px 0 var(--black);
+
+  z-index: 20;
+}
+
+.board-pin::after {
+  content: "";
+
+  position: absolute;
+
+  top: 3px;
+  left: 4px;
+
+  width: 5px;
+  height: 5px;
+
+  background: rgba(255, 255, 255, 0.75);
+
+  border-radius: 50%;
+}
+
+.board-pin-top-left {
+  top: 15px;
+  left: 18px;
+
+  transform: rotate(-10deg);
+}
+
+.board-pin-top-right {
+  top: 15px;
+  right: 120px;
+
+  background: var(--blue);
+
+  transform: rotate(10deg);
+}
+
+/* =====================================
+   CANVAS WORKSPACE
+===================================== */
+
+.editor-workspace {
+  position: relative;
+
+  min-width: 0;
+  min-height: 0;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  padding: 35px;
+
+  overflow: hidden;
+}
+
+/*
+  Actual HTML canvas.
+
+  The canvas itself gets almost the
+  entire whiteboard.
+*/
+
+.editor-canvas {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  max-width: 100%;
+  max-height: 100%;
+
+  background: transparent;
+
+  outline: none;
+
+  /*
+    Temporary visual indication of the
+    canvas boundaries.
+
+    Remove this once you start drawing
+    the actual image.
+  */
+
+  border: 3px dashed rgba(0, 0, 0, 0.15);
+}
+
+/* =====================================
+   SIDEBAR
+===================================== */
+
+.editor-sidebar {
+  position: relative;
+
+  min-width: 0;
+
+  display: flex;
+
+  flex-direction: column;
+
+  padding: 25px 15px 20px;
+
+  background: rgba(255, 255, 255, 0.92);
+
+  border-left: 4px solid var(--black);
+
+  z-index: 10;
+}
+
+/* =====================================
+   SIDEBAR HEADER
+===================================== */
+
+.sidebar-header {
+  margin-bottom: 18px;
+
+  padding-bottom: 10px;
+
+  border-bottom: 3px solid var(--black);
+
+  text-align: center;
+}
+
+.sidebar-header span {
+  font-size: 11px;
+
+  font-weight: bold;
+
+  letter-spacing: 1px;
+}
+
+/* =====================================
+   TOOL GRID
+===================================== */
+
+.editor-tool-grid {
+  display: grid;
+
+  grid-template-columns: repeat(2, 1fr);
+
+  gap: 9px;
+}
+
+/* =====================================
+   GENERIC TOOL
+===================================== */
+
+.editor-tool {
+  aspect-ratio: 1 / 1;
+
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 5px;
+
+  padding: 5px;
+
+  background: var(--white);
+
+  border: 3px solid var(--black);
+
+  border-radius: 8px;
+
+  color: var(--black);
+
+  font-family: inherit;
+
+  font-size: 9px;
+
+  font-weight: bold;
+
+  line-height: 1.1;
+
+  cursor: pointer;
+
+  box-shadow: 3px 3px 0 var(--black);
+
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+/* Different colors */
+
+.editor-tool:nth-child(1) {
+  background: var(--yellow);
+
+  transform: rotate(-2deg);
+}
+
+.editor-tool:nth-child(2) {
+  background: var(--blue);
+
+  transform: rotate(2deg);
+}
+
+.editor-tool:nth-child(3) {
+  background: var(--green);
+
+  transform: rotate(-1deg);
+}
+
+.editor-tool:nth-child(4) {
+  background: var(--purple);
+
+  transform: rotate(2deg);
+}
+
+.editor-tool:nth-child(5) {
+  background: var(--orange);
+
+  transform: rotate(-2deg);
+}
+
+.editor-tool:nth-child(6) {
+  background: var(--pink);
+
+  transform: rotate(1deg);
+}
+
+.editor-tool:nth-child(7) {
+  background: #ffffff;
+
+  transform: rotate(-2deg);
+}
+
+.editor-tool:nth-child(8) {
+  background: #eeeeee;
+
+  transform: rotate(2deg);
+}
+
+/* Hover */
+
+.editor-tool:hover {
+  transform: translateY(-3px) rotate(0deg);
+
+  box-shadow: 5px 6px 0 var(--black);
+}
+
+/* Icon */
+
+.tool-icon {
+  font-size: 19px;
+
+  line-height: 1;
+
+  font-weight: bold;
+}
+
+/* =====================================
+   HISTORY
+===================================== */
+
+.editor-history {
+  display: grid;
+
+  grid-template-columns: 1fr 1fr;
+
+  gap: 7px;
+
+  margin-top: auto;
+
+  padding-top: 15px;
+}
+
+.history-button {
+  padding: 8px 4px;
+
+  background: #ffffff;
+
+  border: 2px solid var(--black);
+
+  border-radius: 6px;
+
+  font-family: inherit;
+
+  font-size: 9px;
+
+  font-weight: bold;
+
+  cursor: pointer;
+
+  box-shadow: 2px 2px 0 var(--black);
+
+  transition: 0.15s;
+}
+
+.history-button:hover {
+  transform: translate(1px, 1px);
+
+  box-shadow: 1px 1px 0 var(--black);
+}
+
+/* =====================================
+   PUBLISH BUTTON
+===================================== */
+
+.publish-next-button {
+  width: 100%;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 8px;
+
+  margin-top: 12px;
+
+  padding: 11px 9px;
+
+  background: var(--green);
+
+  border: 3px solid var(--black);
+
+  border-radius: 8px;
+
+  color: var(--black);
+
+  font-family: inherit;
+
+  font-size: 10px;
+
+  font-weight: bold;
+
+  line-height: 1.1;
+
+  cursor: pointer;
+
+  box-shadow: 4px 4px 0 var(--black);
+
+  transform: rotate(-1deg);
+
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.publish-next-button strong {
+  font-size: 18px;
+
+  line-height: 1;
+}
+
+.publish-next-button:hover {
+  transform: rotate(1deg) translate(2px, 2px);
+
+  box-shadow: 2px 2px 0 var(--black);
+}
+
+/* =====================================
+   TABLET
+===================================== */
+
+@media (max-width: 900px) {
+  .editor-board {
+    height: 700px;
+
+    grid-template-columns: minmax(0, 1fr) 125px;
+  }
+
+  .editor-workspace {
+    padding: 25px;
+  }
+
+  .editor-sidebar {
+    padding: 20px 10px 15px;
+  }
+
+  .editor-tool-grid {
+    gap: 7px;
+  }
+}
+
+/* =====================================
+   MOBILE
+===================================== */
+
+@media (max-width: 650px) {
+  .editor-page {
+    width: 94%;
+
+    padding-top: 40px;
+  }
+
+  .editor-header {
+    margin-bottom: 25px;
+  }
+
+  .editor-header h1 {
+    letter-spacing: -2px;
+  }
+
+  /*
+    On mobile the toolbar moves below
+    the canvas instead of stealing
+    horizontal canvas space.
+  */
+
+  .editor-board {
+    height: auto;
+
+    display: flex;
+
+    flex-direction: column;
+
+    transform: none;
+  }
+
+  .editor-workspace {
+    width: 100%;
+
+    height: 500px;
+
+    padding: 20px;
+  }
+
+  .editor-canvas {
+    width: 100%;
+    height: 100%;
+  }
+
+  .editor-sidebar {
+    width: 100%;
+
+    padding: 15px;
+
+    border-left: none;
+
+    border-top: 4px solid var(--black);
+  }
+
+  .sidebar-header {
+    margin-bottom: 12px;
+
+    padding-bottom: 7px;
+  }
+
+  .editor-tool-grid {
+    grid-template-columns: repeat(4, 1fr);
+
+    gap: 8px;
+  }
+
+  .editor-tool {
+    aspect-ratio: 1.2 / 1;
+
+    min-height: 60px;
+
+    border-width: 2px;
+
+    box-shadow: 3px 3px 0 var(--black);
+  }
+
+  .tool-icon {
+    font-size: 17px;
+  }
+
+  .editor-history {
+    margin-top: 15px;
+  }
+
+  .publish-next-button {
+    margin-top: 12px;
+
+    padding: 13px;
+
+    font-size: 12px;
+  }
+
+  .board-pin-top-right {
+    right: 18px;
+  }
+}
+
+/* =====================================
+   SMALL MOBILE
+===================================== */
+
+@media (max-width: 400px) {
+  .editor-workspace {
+    height: 400px;
+
+    padding: 15px;
+  }
+
+  .editor-tool-grid {
+    grid-template-columns: repeat(4, 1fr);
+
+    gap: 5px;
+  }
+
+  .editor-tool {
+    min-height: 52px;
+
+    font-size: 8px;
+  }
+
+  .tool-icon {
+    font-size: 15px;
+  }
+}

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>TEMPLATE</title>
+    <link rel="stylesheet" href="/main.css" />
+    <link rel="stylesheet" href="TEMPLATE/style.css" />
+  </head>
+
+  <body>
+    <!-- Header -->
+    <header class="header">
+      <div class="logo">
+        <span class="logo-dot"></span>
+        <a href="/">Camagru</a>
+      </div>
+
+      <nav class="nav">
+        <a href="/">Explore</a>
+        <a href="#">Collections</a>
+        <a href="/post">Post</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-button" aria-label="Liked posts">♡</button>
+
+        <div class="account-menu">
+          <button class="avatar-button" aria-label="Open account menu">
+            <span class="avatar">A</span>
+          </button>
+
+          <div class="account-dropdown">
+            <a href="/account" class="dropdown-item">
+              <span>♙</span>
+              Account
+            </a>
+
+            <div class="dropdown-divider"></div>
+
+            <form action="/logout" method="POST">
+              <button type="submit" class="dropdown-item logout-item">
+                <span>↪</span>
+                Log out
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="footer-left">
+        <span class="footer-logo">Camagru</span>
+        <span class="footer-copy">© 2026 Camagru</span>
+      </div>
+
+      <nav class="footer-nav">
+        <a href="/about">About</a>
+        <a href="/privacy">Privacy</a>
+        <a href="/terms">Terms</a>
+      </nav>
+    </footer>
+  </body>
+</html>

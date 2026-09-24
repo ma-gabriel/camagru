@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>account</title>
+    <link rel="stylesheet" href="/main.css" />
+    <link rel="stylesheet" href="account/style.css" />
+  </head>
+
+  <body>
+    <!-- Header -->
+    <header class="header">
+      <div class="logo">
+        <span class="logo-dot"></span>
+        <a href="/">Camagru</a>
+      </div>
+
+      <nav class="nav">
+        <a href="/">Explore</a>
+        <a href="#">Collections</a>
+        <a href="/post">Post</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-button" aria-label="Liked posts">♡</button>
+
+        <div class="account-menu">
+          <button class="avatar-button" aria-label="Open account menu">
+            <span class="avatar">A</span>
+          </button>
+
+          <div class="account-dropdown">
+            <a href="/account" class="dropdown-item">
+              <span>♙</span>
+              Account
+            </a>
+
+            <div class="dropdown-divider"></div>
+
+            <form action="/logout" method="POST">
+              <button type="submit" class="dropdown-item logout-item">
+                <span>↪</span>
+                Log out
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="account-page">
+      <!-- =====================================
+       PAGE HEADER
+  ====================================== -->
+
+      <section class="account-header">
+
+        <h1>Your account</h1>
+
+        <p>Manage your profile and account settings.</p>
+      </section>
+
+      <!-- =====================================
+       PROFILE / WOODEN BOARD
+  ====================================== -->
+
+      <section class="profile-board">
+        <div class="board-pin"></div>
+
+        <div class="profile-content">
+          <!-- Profile picture -->
+
+          <div class="profile-picture-section">
+            <div class="profile-picture">
+              <span>A</span>
+            </div>
+
+            <button type="button" class="change-picture-button">
+              Change picture
+            </button>
+
+            <input
+              type="file"
+              id="profile-picture"
+              name="profile_picture"
+              accept="image/*"
+              hidden
+            />
+          </div>
+
+          <!-- Profile information -->
+
+          <div class="profile-info">
+            <div class="profile-heading">
+              <span class="profile-stamp"> PROFILE </span>
+
+              <h2>Your identity</h2>
+
+              <p>This is how other people will see you around Camagru.</p>
+            </div>
+
+            <form class="profile-form">
+              <div class="account-field">
+                <label for="nickname"> Nickname </label>
+
+                <input
+                  type="text"
+                  id="nickname"
+                  name="nickname"
+                  value="Alex"
+                  placeholder="Your nickname"
+                  maxlength="30"
+                  required
+                />
+              </div>
+
+              <button type="submit" class="save-profile-button">
+                Save changes
+                <span>✓</span>
+              </button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================
+       SECURITY / DANGER FOLDER
+  ====================================== -->
+
+      <section class="account-folder">
+        <div class="folder-tab">ACCOUNT & SECURITY</div>
+
+        <div class="folder-content">
+          <!-- =====================================
+           PASSWORD
+      ====================================== -->
+
+          <div class="folder-section password-section">
+            <div class="folder-section-icon">🔒</div>
+
+            <div class="folder-section-content">
+              <span class="folder-section-label"> PASSWORD </span>
+
+              <h2>Forgot your password?</h2>
+
+              <p>
+                We'll send you an email with a secure link so you can choose a
+                new password.
+              </p>
+
+              <button
+                type="button"
+                class="folder-action-button password-button"
+              >
+                Send password reset email
+                <span>→</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Divider -->
+
+          <div class="folder-divider"></div>
+
+          <!-- =====================================
+           DELETE ACCOUNT
+      ====================================== -->
+
+          <div class="folder-section delete-section">
+            <div class="folder-section-icon delete-icon">!</div>
+
+            <div class="folder-section-content">
+              <span class="folder-section-label delete-label">
+                DANGER ZONE
+              </span>
+
+              <h2>Delete your account</h2>
+
+              <p>
+                This will permanently delete your account and all associated
+                data. Once it's gone, it cannot be recovered.
+              </p>
+
+              <button type="button" class="folder-action-button delete-button">
+                Delete my account
+                <span>×</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="footer-left">
+        <span class="footer-logo">Camagru</span>
+        <span class="footer-copy">© 2026 Camagru</span>
+      </div>
+
+      <nav class="footer-nav">
+        <a href="/about">About</a>
+        <a href="/privacy">Privacy</a>
+        <a href="/terms">Terms</a>
+      </nav>
+    </footer>
+  </body>
+</html>

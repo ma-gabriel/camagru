@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>edit</title>
+    <link rel="stylesheet" href="/main.css" />
+    <link rel="stylesheet" href="edit/style.css" />
+  </head>
+
+  <body>
+    <!-- Header -->
+    <header class="header">
+      <div class="logo">
+        <span class="logo-dot"></span>
+        <a href="/">Camagru</a>
+      </div>
+
+      <nav class="nav">
+        <a href="/">Explore</a>
+        <a href="#">Collections</a>
+        <a href="/post">Post</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-button" aria-label="Liked posts">♡</button>
+
+        <div class="account-menu">
+          <button class="avatar-button" aria-label="Open account menu">
+            <span class="avatar">A</span>
+          </button>
+
+          <div class="account-dropdown">
+            <a href="/account" class="dropdown-item">
+              <span>♙</span>
+              Account
+            </a>
+
+            <div class="dropdown-divider"></div>
+
+            <form action="/logout" method="POST">
+              <button type="submit" class="dropdown-item logout-item">
+                <span>↪</span>
+                Log out
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </header>
+    <main class="editor-page">
+      <!-- =====================================
+       EDITOR HEADER
+  ====================================== -->
+
+      <section class="editor-header">
+        <span class="editor-label"> PHOTO WORKSHOP </span>
+
+        <h1>Edit your picture</h1>
+
+        <p>Arrange, edit and customize your picture before publishing it.</p>
+      </section>
+
+      <!-- =====================================
+       EDITOR BOARD
+  ====================================== -->
+
+      <section class="editor-board">
+        <!-- Decorative pins -->
+
+        <div class="board-pin board-pin-top-left"></div>
+        <div class="board-pin board-pin-top-right"></div>
+
+        <!-- =====================================
+         CANVAS AREA
+    ====================================== -->
+
+        <div class="editor-workspace">
+          <canvas
+            id="editor-canvas"
+            class="editor-canvas"
+            width="1200"
+            height="800"
+          ></canvas>
+        </div>
+
+        <!-- =====================================
+         TOOL SIDEBAR
+    ====================================== -->
+
+        <aside class="editor-sidebar">
+          <div class="sidebar-header">
+            <span>TOOLS</span>
+          </div>
+
+          <div class="editor-tool-grid">
+            <button type="button" class="editor-tool">
+              <span class="tool-icon">+</span>
+              <span>Add image</span>
+            </button>
+
+            <button type="button" class="editor-tool">
+              <span class="tool-icon">↗</span>
+              <span>Crop</span>
+            </button>
+
+            <button type="button" class="editor-tool">
+              <span class="tool-icon">T</span>
+              <span>Text</span>
+            </button>
+
+            <button type="button" class="editor-tool">
+              <span class="tool-icon">◐</span>
+              <span>Filter</span>
+            </button>
+
+            <button type="button" class="editor-tool">
+              <span class="tool-icon">◇</span>
+              <span>Adjust</span>
+            </button>
+
+            <button type="button" class="editor-tool">
+              <span class="tool-icon">↺</span>
+              <span>Rotate</span>
+            </button>
+
+            <button type="button" class="editor-tool">
+              <span class="tool-icon">⌗</span>
+              <span>Layers</span>
+            </button>
+
+            <button type="button" class="editor-tool">
+              <span class="tool-icon">⌫</span>
+              <span>Delete</span>
+            </button>
+          </div>
+
+          <!-- =====================================
+           HISTORY
+      ====================================== -->
+
+          <div class="editor-history">
+            <button type="button" class="history-button">↶ Undo</button>
+
+            <button type="button" class="history-button">↷ Redo</button>
+          </div>
+
+          <!-- =====================================
+           CONTINUE
+      ====================================== -->
+
+          <button type="button" class="publish-next-button">
+            <span>Continue to publish</span>
+            <strong>→</strong>
+          </button>
+        </aside>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="footer-left">
+        <span class="footer-logo">Camagru</span>
+        <span class="footer-copy">© 2026 Camagru</span>
+      </div>
+
+      <nav class="footer-nav">
+        <a href="/about">About</a>
+        <a href="/privacy">Privacy</a>
+        <a href="/terms">Terms</a>
+      </nav>
+    </footer>
+  </body>
+</html>

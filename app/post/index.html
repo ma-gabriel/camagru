@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>post</title>
+    <link rel="stylesheet" href="/main.css" />
+    <link rel="stylesheet" href="post/style.css" />
+  </head>
+
+  <body>
+    <!-- Header -->
+    <header class="header">
+      <div class="logo">
+        <span class="logo-dot"></span>
+        <a href="/">Camagru</a>
+      </div>
+
+      <nav class="nav">
+        <a href="/">Explore</a>
+        <a href="#">Collections</a>
+        <a href="/post">Post</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-button" aria-label="Liked posts">♡</button>
+
+        <div class="account-menu">
+          <button class="avatar-button" aria-label="Open account menu">
+            <span class="avatar">A</span>
+          </button>
+
+          <div class="account-dropdown">
+            <a href="/account" class="dropdown-item">
+              <span>♙</span>
+              Account
+            </a>
+
+            <div class="dropdown-divider"></div>
+
+            <form action="/logout" method="POST">
+              <button type="submit" class="dropdown-item logout-item">
+                <span>↪</span>
+                Log out
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </header>
+
+<main class="create-page">
+
+      <!-- Intro -->
+      <section class="create-intro">
+        <span class="create-label">STEP 01</span>
+
+        <h1>Make something!</h1>
+
+        <p>
+          Take a picture or choose one from your computer.
+          <br />
+          You can edit it before sharing it with the world.
+        </p>
+      </section>
+
+
+      <!-- Creation area -->
+      <section class="creation-area">
+
+        <!-- Webcam -->
+        <article class="creation-card webcam-card">
+
+          <div class="card-pin"></div>
+
+          <div class="creation-card-header">
+            <span class="creation-icon">◉</span>
+
+            <div>
+              <h2>Take a picture</h2>
+              <p>Use your webcam</p>
+            </div>
+          </div>
+
+          <div class="webcam-preview">
+
+            <!--
+              This is where the <video> element will eventually go.
+
+              For now it is only a visual placeholder.
+            -->
+
+            <div class="camera-placeholder">
+              <div class="camera-icon">◎</div>
+
+              <strong>Your camera goes here</strong>
+
+              <span>
+                Camera preview will appear here
+              </span>
+            </div>
+
+          </div>
+
+          <div class="camera-controls">
+            <button class="camera-button" type="button">
+              <span class="camera-button-icon">●</span>
+              Take picture
+            </button>
+          </div>
+
+        </article>
+
+
+        <!-- Divider -->
+        <div class="creation-divider">
+          <span>OR</span>
+        </div>
+
+
+        <!-- Upload -->
+        <article class="creation-card upload-card">
+
+          <div class="card-pin blue-pin"></div>
+
+          <div class="creation-card-header">
+            <span class="creation-icon upload-icon">↥</span>
+
+            <div>
+              <h2>Upload a picture</h2>
+              <p>Choose something from your computer</p>
+            </div>
+          </div>
+
+
+          <!-- Drop zone -->
+          <label class="drop-zone">
+
+            <input
+              type="file"
+              accept="image/*"
+              class="file-input"
+            />
+
+            <div class="drop-icon">
+              ↑
+            </div>
+
+            <strong>Drop your image here</strong>
+
+            <span>
+              or click to browse your computer
+            </span>
+
+            <small>
+              PNG, JPG or WEBP
+            </small>
+
+          </label>
+
+        </article>
+
+      </section>
+
+
+      <!-- Next step -->
+      <section class="creation-next">
+
+        <p>
+          You can add filters and edits on the next step.
+        </p>
+
+        <button class="next-button" type="button">
+          Continue to edit
+          <span>→</span>
+        </button>
+
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="footer-left">
+        <span class="footer-logo">Camagru</span>
+        <span class="footer-copy">© 2026 Camagru</span>
+      </div>
+
+      <nav class="footer-nav">
+        <a href="/about">About</a>
+        <a href="/privacy">Privacy</a>
+        <a href="/terms">Terms</a>
+      </nav>
+    </footer>
+  </body>
+</html>

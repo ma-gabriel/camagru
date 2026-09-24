@@ -1,164 +1,3 @@
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
-:root {
-  --yellow: #ffe45c;
-  --pink: #ff8fab;
-  --blue: #79d9ff;
-  --green: #9bea8f;
-  --purple: #c5a3ff;
-  --orange: #ffad5a;
-
-  --black: #171717;
-  --white: #fffdf5;
-  --gray: #555;
-}
-
-body {
-  font-family: "Comic Sans MS", "Trebuchet MS", sans-serif;
-  background: #fff6d8;
-  color: var(--black);
-
-  /* subtle paper-like background */
-  background-image: radial-gradient(#e8dcae 1px, transparent 1px);
-  background-size: 18px 18px;
-}
-
-/* =====================================
-   HEADER
-===================================== */
-
-.header {
-  height: 75px;
-
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-
-  padding: 0 4%;
-
-  background: var(--yellow);
-
-  border-bottom: 4px solid var(--black);
-
-  position: sticky;
-  top: 0;
-
-  z-index: 100;
-
-  box-shadow: 0 4px 0 var(--black);
-}
-
-/* LOGO */
-
-.logo {
-  font-size: 30px;
-  font-weight: 900;
-
-  transform: rotate(-2deg);
-
-  letter-spacing: -2px;
-}
-
-.logo-dot {
-  display: inline-block;
-
-  width: 13px;
-  height: 13px;
-
-  background: var(--pink);
-
-  border: 3px solid var(--black);
-
-  border-radius: 50%;
-
-  margin-right: 5px;
-}
-
-/* NAV */
-
-.nav {
-  display: flex;
-  gap: 15px;
-}
-
-.nav a {
-  color: var(--black);
-
-  text-decoration: none;
-
-  font-size: 15px;
-  font-weight: bold;
-
-  padding: 8px 14px;
-
-  border: 2px solid transparent;
-
-  border-radius: 12px;
-
-  transition: 0.15s;
-}
-
-.nav a:hover {
-  background: var(--white);
-
-  border-color: var(--black);
-
-  transform: rotate(2deg);
-}
-
-/* HEADER BUTTONS */
-
-.header-actions {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.icon-button {
-  border: 3px solid var(--black);
-
-  background: var(--pink);
-
-  width: 40px;
-  height: 40px;
-
-  border-radius: 12px;
-
-  font-size: 20px;
-
-  cursor: pointer;
-
-  box-shadow: 3px 3px 0 var(--black);
-}
-
-.icon-button:hover {
-  transform: translate(2px, 2px);
-  box-shadow: 1px 1px 0 var(--black);
-}
-
-.avatar {
-  width: 40px;
-  height: 40px;
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  background: var(--blue);
-
-  border: 3px solid var(--black);
-
-  border-radius: 50%;
-
-  font-weight: bold;
-
-  box-shadow: 3px 3px 0 var(--black);
-}
-
 /* =====================================
    HERO
 ===================================== */
@@ -346,7 +185,7 @@ body {
   padding-bottom: 100px;
 }
 /* =====================================
-   CARDS — PAPER / POST-IT STYLE
+   CARDS
 ===================================== */
 
 .card {
@@ -369,6 +208,8 @@ body {
 
   break-inside: avoid;
 
+  cursor: zoom-in;
+
   /* physical paper shadow */
   box-shadow:
     5px 5px 0 var(--black),
@@ -378,7 +219,6 @@ body {
     transform 0.15s ease,
     box-shadow 0.15s ease;
 }
-
 
 /* =====================================
    RANDOM PAPER ROTATION
@@ -395,7 +235,6 @@ body {
 .card:nth-child(5n) {
   transform: rotate(2deg);
 }
-
 
 /* =====================================
    PIN
@@ -420,12 +259,10 @@ body {
 
   border-radius: 50%;
 
-  box-shadow:
-    2px 2px 0 var(--black);
+  box-shadow: 2px 2px 0 var(--black);
 
   z-index: 10;
 }
-
 
 /* little highlight on the pin */
 
@@ -447,7 +284,6 @@ body {
   z-index: 11;
 }
 
-
 /* =====================================
    HOVER
 ===================================== */
@@ -464,7 +300,6 @@ body {
   position: relative;
   z-index: 5;
 }
-
 
 /* =====================================
    IMAGE
@@ -563,34 +398,6 @@ body {
 }
 
 /* =====================================
-   CARD FOOTER
-===================================== */
-
-.card-footer {
-  display: flex;
-
-  align-items: center;
-
-  justify-content: space-between;
-
-  font-size: 12px;
-
-  font-weight: bold;
-}
-
-.card-footer span:first-child {
-  background: var(--green);
-
-  border: 2px solid var(--black);
-
-  padding: 4px 8px;
-
-  border-radius: 8px;
-
-  transform: rotate(-2deg);
-}
-
-/* =====================================
    ADD BUTTON
 ===================================== */
 
@@ -669,6 +476,245 @@ body {
   transform: rotate(15deg);
 }
 
+/* =========================
+   Post Viewer
+========================= */
+
+.post-modal {
+  position: fixed;
+  inset: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 30px;
+
+  background: rgba(0, 0, 0, 0.72);
+
+  opacity: 0;
+  visibility: hidden;
+
+  transition:
+    opacity 0.2s ease,
+    visibility 0.2s ease;
+
+  z-index: 1000;
+}
+
+.post-modal.open {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Main viewer */
+
+.post-viewer {
+  position: relative;
+
+  width: min(1100px, 92vw);
+  height: min(750px, 88vh);
+
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(280px, 0.7fr);
+
+  overflow: hidden;
+
+  border-radius: 10px;
+
+  background: #ffffff;
+
+  box-shadow: 0 25px 80px rgba(0, 0, 0, 0.3);
+
+  transform: scale(0.96);
+
+  transition: transform 0.2s ease;
+}
+
+.post-modal.open .post-viewer {
+  transform: scale(1);
+}
+
+/* Image */
+
+.post-image {
+  min-width: 0;
+  min-height: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #111111;
+}
+
+.post-image img {
+  width: 100%;
+  height: 100%;
+
+  object-fit: contain;
+}
+
+/* Details */
+
+.post-details {
+  display: flex;
+  flex-direction: column;
+
+  padding: 32px;
+
+  background: #ffffff;
+}
+
+/* Author */
+
+.post-author {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  padding-bottom: 24px;
+
+  border-bottom: 1px solid #eeeeee;
+}
+
+.post-avatar {
+  width: 38px;
+  height: 38px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  border-radius: 50%;
+
+  background: #f0f0f0;
+  color: #333333;
+
+  font-size: 14px;
+}
+
+.post-author strong {
+  display: block;
+
+  color: #222222;
+  font-size: 14px;
+}
+
+.post-author span {
+  display: block;
+
+  margin-top: 3px;
+
+  color: #999999;
+  font-size: 12px;
+}
+
+/* Description */
+
+.post-description {
+  padding-top: 28px;
+}
+
+.post-description h2 {
+  margin: 0 0 10px;
+
+  color: #111111;
+
+  font-size: 24px;
+  font-weight: 600;
+}
+
+.post-description p {
+  margin: 0;
+
+  color: #777777;
+
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+/* Like */
+
+.post-actions {
+  margin-top: auto;
+
+  padding-top: 24px;
+
+  border-top: 1px solid #eeeeee;
+}
+
+.post-like {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  padding: 9px 13px;
+
+  border: 1px solid #eeeeee;
+  border-radius: 6px;
+
+  background: #ffffff;
+
+  color: #555555;
+
+  font-family: inherit;
+  font-size: 14px;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.post-like:hover {
+  background: #fafafa;
+  border-color: #dddddd;
+  color: #111111;
+}
+
+/* Close button */
+
+.post-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+
+  width: 34px;
+  height: 34px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: none;
+  border-radius: 50%;
+
+  background: rgba(255, 255, 255, 0.9);
+
+  color: #333333;
+
+  font-size: 24px;
+  line-height: 1;
+
+  cursor: pointer;
+
+  z-index: 2;
+
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+
+.post-close:hover {
+  background: #ffffff;
+  transform: scale(1.05);
+}
+
 /* =====================================
    TABLET
 ===================================== */
@@ -688,10 +734,6 @@ body {
 ===================================== */
 
 @media (max-width: 600px) {
-  .header {
-    padding: 0 15px;
-  }
-
   .hero {
     padding-top: 55px;
   }
@@ -730,6 +772,34 @@ body {
   .add-button {
     right: 18px;
     bottom: 18px;
+  }
+
+  .post-modal {
+    padding: 15px;
+  }
+
+  .post-viewer {
+    width: 100%;
+    height: auto;
+    max-height: 94vh;
+
+    display: flex;
+    flex-direction: column;
+
+    overflow-y: auto;
+  }
+
+  .post-image {
+    height: 55vh;
+    min-height: 250px;
+  }
+
+  .post-details {
+    padding: 24px;
+  }
+
+  .post-description h2 {
+    font-size: 20px;
   }
 }
 
