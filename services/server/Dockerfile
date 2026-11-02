@@ -1,3 +1,3 @@
-FROM php:8.2.27-fpm
+FROM php:8.5.12-fpm
 
 WORKDIR /var/www/server

@@ -9,6 +9,7 @@ all: build start
 .PHONY: build
 build:
 	mkdir -p data/images
+	mkdir -p data/database
 	$(DOCKER_COMPOSE) -f $(DOCKER_TARGET) build
 
 .PHONY: start
