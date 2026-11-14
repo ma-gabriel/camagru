@@ -7,6 +7,7 @@
     <title>login</title>
     <link rel="stylesheet" href="/main.css" />
     <link rel="stylesheet" href="/login/style.css" />
+    <script src="/login/login.js" defer></script>
   </head>
 
   <body>
@@ -64,7 +65,7 @@
           <p>Log in and get back to creating.</p>
         </div>
 
-        <form class="login-form" action="/login" method="POST">
+        <form id="login-form" class="login-form">
           <div class="login-field">
             <label for="email">Email</label>
 
@@ -94,14 +95,6 @@
               required
             />
           </div>
-
-          <label class="remember-me">
-            <input type="checkbox" name="remember" />
-
-            <span class="checkmark"></span>
-
-            Remember me
-          </label>
 
           <button type="submit" class="login-button">
             Log in
