@@ -8,6 +8,7 @@
     <link rel="stylesheet" href="/main.css" />
     <link rel="stylesheet" href="/account/style.css" />
     <script src="/account/account.js" defer></script>
+    <script src="/main.js" defer></script>
   </head>
 
   <body>
@@ -40,12 +41,10 @@
 
             <div class="dropdown-divider"></div>
 
-            <form action="/logout" method="POST">
-              <button type="submit" class="dropdown-item logout-item">
-                <span>↪</span>
-                Log out
-              </button>
-            </form>
+            <button type="button" class="dropdown-item logout-item" id="logout-button">
+  <span>↪</span>
+  Log out
+</button>
           </div>
         </div>
       </div>
@@ -144,7 +143,7 @@
             <div class="folder-section-content">
               <span class="folder-section-label"> PASSWORD </span>
 
-              <h2>Forgot your password?</h2>
+              <h2>Change your password?</h2>
 
               <p>
                 We'll send you an email with a secure link so you can choose a

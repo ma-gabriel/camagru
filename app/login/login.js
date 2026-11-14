@@ -1,3 +1,5 @@
+import { showNotification } from "/notification.js";
+
 document.getElementById("login-form")?.addEventListener("submit", (event) => {
   event.preventDefault();
 
@@ -17,5 +19,6 @@ document.getElementById("login-form")?.addEventListener("submit", (event) => {
     .then((res) => res.json())
     .then((res) => {
       if (res.success) document.location.assign("/account");
+      else showNotification(res.error);
     });
 });

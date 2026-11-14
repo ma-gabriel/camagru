@@ -7,6 +7,7 @@
     <title>publish</title>
     <link rel="stylesheet" href="/main.css" />
     <link rel="stylesheet" href="/publish/style.css" />
+    <script src="/main.js" defer></script>
   </head>
 
   <body>
@@ -39,12 +40,10 @@
 
             <div class="dropdown-divider"></div>
 
-            <form action="/logout" method="POST">
-              <button type="submit" class="dropdown-item logout-item">
-                <span>↪</span>
-                Log out
-              </button>
-            </form>
+            <button type="button" class="dropdown-item logout-item" id="logout-button">
+  <span>↪</span>
+  Log out
+</button>
           </div>
         </div>
       </div>

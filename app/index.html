@@ -7,6 +7,7 @@
     <title>Discover</title>
     <link rel="stylesheet" href="/main.css" />
     <link rel="stylesheet" href="/style.css" />
+    <script src="/main.js" defer></script>
   </head>
 
   <body>
@@ -39,12 +40,10 @@
 
             <div class="dropdown-divider"></div>
 
-            <form action="/logout" method="POST">
-              <button type="submit" class="dropdown-item logout-item">
-                <span>↪</span>
-                Log out
-              </button>
-            </form>
+            <button type="button" class="dropdown-item logout-item" id="logout-button">
+  <span>↪</span>
+  Log out
+</button>
           </div>
         </div>
       </div>
@@ -266,7 +265,7 @@
     </main>
 
     <!-- Floating Add Button -->
-    <button class="add-button">+</button>
+    <button class="add-button" onclick="location.assign('post')">+</button>
     <!-- Footer -->
     <footer class="footer">
       <div class="footer-left">

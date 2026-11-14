@@ -1,3 +1,5 @@
+import { showNotification } from "/notification.js";
+
 document
   .getElementById("register-form")
   ?.addEventListener("submit", (event) => {
@@ -20,5 +22,10 @@ document
     fetch("/_backend/Pregister", {
       method: "POST",
       body: formData,
+    })
+    .then((res) => res.json())
+    .then((res) => {
+      if (res.success) document.location.assign("/account");
+      else showNotification(res.error);
     });
   });

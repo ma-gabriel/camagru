@@ -7,6 +7,7 @@
     <title>post</title>
     <link rel="stylesheet" href="/main.css" />
     <link rel="stylesheet" href="/post/style.css" />
+    <script src="/main.js" defer></script>
   </head>
 
   <body>
@@ -39,19 +40,20 @@
 
             <div class="dropdown-divider"></div>
 
-            <form action="/logout" method="POST">
-              <button type="submit" class="dropdown-item logout-item">
-                <span>↪</span>
-                Log out
-              </button>
-            </form>
+            <button
+              type="button"
+              class="dropdown-item logout-item"
+              id="logout-button"
+            >
+              <span>↪</span>
+              Log out
+            </button>
           </div>
         </div>
       </div>
     </header>
 
-<main class="create-page">
-
+    <main class="create-page">
       <!-- Intro -->
       <section class="create-intro">
         <span class="create-label">STEP 01</span>
@@ -65,13 +67,10 @@
         </p>
       </section>
 
-
       <!-- Creation area -->
       <section class="creation-area">
-
         <!-- Webcam -->
         <article class="creation-card webcam-card">
-
           <div class="card-pin"></div>
 
           <div class="creation-card-header">
@@ -84,7 +83,6 @@
           </div>
 
           <div class="webcam-preview">
-
             <!--
               This is where the <video> element will eventually go.
 
@@ -96,11 +94,8 @@
 
               <strong>Your camera goes here</strong>
 
-              <span>
-                Camera preview will appear here
-              </span>
+              <span> Camera preview will appear here </span>
             </div>
-
           </div>
 
           <div class="camera-controls">
@@ -109,19 +104,15 @@
               Take picture
             </button>
           </div>
-
         </article>
-
 
         <!-- Divider -->
         <div class="creation-divider">
           <span>OR</span>
         </div>
 
-
         <!-- Upload -->
         <article class="creation-card upload-card">
-
           <div class="card-pin blue-pin"></div>
 
           <div class="creation-card-header">
@@ -133,51 +124,30 @@
             </div>
           </div>
 
-
           <!-- Drop zone -->
           <label class="drop-zone">
+            <input type="file" accept="image/*" class="file-input" />
 
-            <input
-              type="file"
-              accept="image/*"
-              class="file-input"
-            />
-
-            <div class="drop-icon">
-              ↑
-            </div>
+            <div class="drop-icon">↑</div>
 
             <strong>Drop your image here</strong>
 
-            <span>
-              or click to browse your computer
-            </span>
+            <span> or click to browse your computer </span>
 
-            <small>
-              PNG, JPG or WEBP
-            </small>
-
+            <small> PNG, JPG or WEBP </small>
           </label>
-
         </article>
-
       </section>
-
 
       <!-- Next step -->
       <section class="creation-next">
-
-        <p>
-          You can add filters and edits on the next step.
-        </p>
+        <p>You can add filters and edits on the next step.</p>
 
         <button class="next-button" type="button">
           Continue to edit
           <span>→</span>
         </button>
-
       </section>
-
     </main>
 
     <!-- Footer -->
