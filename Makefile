@@ -10,6 +10,8 @@ all: build start
 build:
 	mkdir -p data/images
 	mkdir -p data/database
+	mkdir -p data/profile_pictures
+	cp app/default_pfp.png data/profile_pictures/default.png
 	chmod 777 data/database
 	$(DOCKER_COMPOSE) -f $(DOCKER_TARGET) build
 

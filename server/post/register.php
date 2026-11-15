@@ -5,7 +5,7 @@ require_once 'db_config/create_user_table.php';
 
 $email = $_POST['email'] ?? '';
 $username = $_POST['username'] ?? '';
-$password = $_POST['password'] ?? '';
+$password = $hash = password_hash($_POST['password'] ?? '' . getenv('PASSWORD_PEPPER') ?? '', PASSWORD_ARGON2ID);
 
 try {
     $sth = $db->prepare(
@@ -22,12 +22,12 @@ try {
     if ($success) {
         $_SESSION["username"] = $username;
         $_SESSION["email"] = $email;
+        $_SESSION["pfp"] = "default.png";
     }
 
     echo json_encode([
         'success' => $success
     ]);
-
 } catch (PDOException $e) {
 
     echo json_encode([

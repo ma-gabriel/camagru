@@ -41,10 +41,14 @@
 
             <div class="dropdown-divider"></div>
 
-            <button type="button" class="dropdown-item logout-item" id="logout-button">
-  <span>↪</span>
-  Log out
-</button>
+            <button
+              type="button"
+              class="dropdown-item logout-item"
+              id="logout-button"
+            >
+              <span>↪</span>
+              Log out
+            </button>
           </div>
         </div>
       </div>
@@ -56,7 +60,6 @@
   ====================================== -->
 
       <section class="account-header">
-
         <h1>Your account</h1>
 
         <p>Manage your profile and account settings.</p>
@@ -73,17 +76,14 @@
           <!-- Profile picture -->
 
           <div class="profile-picture-section">
-            <div class="profile-picture">
-              <span>A</span>
-            </div>
-
-            <button type="button" class="change-picture-button">
+            <img id="pfp" class="profile-picture" src="/_pfp/default.png"/>
+            <button type="button" class="change-picture-button" onclick="document.getElementById('profile-picture-input').click()">
               Change picture
             </button>
 
             <input
               type="file"
-              id="profile-picture"
+              id="profile-picture-input"
               name="profile_picture"
               accept="image/*"
               hidden

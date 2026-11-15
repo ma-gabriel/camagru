@@ -9,6 +9,9 @@ services:
     volumes:
       - server_files:/var/www/server
       - database:/var/www/database
+      - profile_pictures:/var/www/profile_pictures
+    env_file:
+      - dummy.env
     networks:
       - camagru
     restart: "always"
@@ -21,6 +24,7 @@ services:
       context: services/nginx/
     volumes:
       - static_files:/usr/share/nginx/www:ro
+      - profile_pictures:/usr/share/nginx/profile_pictures:ro
     ports:
       - 8000:8000
     networks:
@@ -54,6 +58,13 @@ volumes:
     driver: local
     driver_opts:
       device: ./data/database
+      o: bind
+      type: none
+
+  profile_pictures:
+    driver: local
+    driver_opts:
+      device: ./data/profile_pictures
       o: bind
       type: none
 

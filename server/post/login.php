@@ -1,7 +1,7 @@
 <?php
 
 session_start();
-// require_once 'db_config/create_user_table.php';
+require_once 'db_config/create_user_table.php';
 
 header('Content-Type: application/json');
 
@@ -38,7 +38,7 @@ if ($user === false) {
 }
 
 // STEP 3: Verify password against stored hash
-if (!password_verify($password, $user['password'])) {
+if (!password_verify($password, $user['password'] . getenv('PASSWORD_PEPPER') ?? '')) {
     echo json_encode([
         'success' => false,
         'status' => 'wrong_password'
@@ -58,4 +58,3 @@ echo json_encode([
 ]);
 
 exit;
-

@@ -3,13 +3,13 @@ import { showNotification } from "/notification.js";
 document.getElementById("login-form")?.addEventListener("submit", (event) => {
   event.preventDefault();
 
-  const email = document.getElementById("email");
+  const username = document.getElementById("username");
   const password = document.getElementById("password");
-  if (!email || !password) return;
+  if (!username || !password) return;
 
   const formData = new FormData();
 
-  formData.append("email", email.value);
+  formData.append("username", username.value);
   formData.append("password", password.value);
 
   fetch("/_backend/Plogin", {
