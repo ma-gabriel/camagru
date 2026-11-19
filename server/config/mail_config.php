@@ -9,7 +9,7 @@ function sendVerificationEmail(string $email, string $username, string $token): 
 
     $from = getenv('MAIL_FROM') ?: 'noreply@gaeym.com';
 
-    $verificationUrl = $baseUrl . '/verify.php?token=' . urlencode($token);
+    $verificationUrl = $baseUrl . '/_backend/verify?token=' . urlencode($token);
 
     $subject = 'Verify your Camagru account';
 

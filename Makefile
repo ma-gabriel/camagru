@@ -16,6 +16,16 @@ build:
 	chmod 777 data/profile_pictures
 	$(DOCKER_COMPOSE) -f $(DOCKER_TARGET) build
 
+.PHONY: remote
+remote:
+	@echo "Connecting to mail.gaeym.com..."
+	ssh -p 62829 \
+		-N \
+		-o ServerAliveInterval=60 \
+		-o ServerAliveCountMax=3 \
+		-L 172.17.0.1:2525:127.0.0.1:25 \
+		debian@mail.gaeym.com
+
 .PHONY: start
 start:
 	$(DOCKER_COMPOSE) -f $(DOCKER_TARGET) up -d
