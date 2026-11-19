@@ -12,13 +12,15 @@ document.getElementById("login-form")?.addEventListener("submit", (event) => {
   formData.append("username", username.value);
   formData.append("password", password.value);
 
-  fetch("/_backend/Plogin", {
+  fetch("/_backend/login", {
     method: "POST",
     body: formData,
   })
     .then((res) => res.json())
     .then((res) => {
-      if (res.success) document.location.assign("/account");
-      else showNotification(res.error);
+      if (res.success) {
+        sessionStorage.setItem("connected", "true");
+        document.location.assign("/account");
+      } else showNotification(res.error);
     });
 });

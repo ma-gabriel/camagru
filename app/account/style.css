@@ -13,7 +13,6 @@
   position: relative;
 }
 
-
 /* =====================================
    PAGE HEADER
 ===================================== */
@@ -50,7 +49,6 @@
   font-size: 15px;
 }
 
-
 /* =====================================
    WOODEN PROFILE BOARD
 ===================================== */
@@ -61,16 +59,8 @@
   padding: 38px;
 
   background:
-    linear-gradient(
-      90deg,
-      rgba(255, 255, 255, 0.06) 1px,
-      transparent 1px
-    ),
-    linear-gradient(
-      rgba(255, 255, 255, 0.05) 1px,
-      transparent 1px
-    ),
-    #b97945;
+    linear-gradient(90deg, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px), #b97945;
 
   background-size: 18px 18px;
 
@@ -85,7 +75,6 @@
   transform: rotate(-0.7deg);
 }
 
-
 /* Wood grain */
 
 .profile-board::before {
@@ -99,16 +88,14 @@
 
   opacity: 0.25;
 
-  background:
-    repeating-linear-gradient(
-      5deg,
-      transparent,
-      transparent 18px,
-      rgba(70, 35, 15, 0.25) 19px,
-      transparent 21px
-    );
+  background: repeating-linear-gradient(
+    5deg,
+    transparent,
+    transparent 18px,
+    rgba(70, 35, 15, 0.25) 19px,
+    transparent 21px
+  );
 }
-
 
 /* Pin */
 
@@ -150,7 +137,6 @@
   border-radius: 50%;
 }
 
-
 /* =====================================
    PROFILE CONTENT
 ===================================== */
@@ -176,7 +162,6 @@
 
   box-shadow: 5px 5px 0 rgba(0, 0, 0, 0.3);
 }
-
 
 /* =====================================
    PROFILE PICTURE
@@ -205,6 +190,7 @@
   border: 5px solid var(--black);
 
   border-radius: 50%;
+  object-fit: cover;
 
   box-shadow: 6px 6px 0 var(--black);
 
@@ -240,7 +226,6 @@
 
   box-shadow: 1px 1px 0 var(--black);
 }
-
 
 /* =====================================
    PROFILE INFO
@@ -288,7 +273,6 @@
 
   line-height: 1.5;
 }
-
 
 /* =====================================
    PROFILE FORM
@@ -366,7 +350,6 @@
   font-size: 10px;
 }
 
-
 /* =====================================
    SAVE PROFILE
 ===================================== */
@@ -406,7 +389,6 @@
   box-shadow: 2px 2px 0 var(--black);
 }
 
-
 /* =====================================
    CARDBOARD ACCOUNT FOLDER
 ===================================== */
@@ -420,7 +402,6 @@
 
   transform: rotate(0.7deg);
 }
-
 
 /* Folder tab */
 
@@ -448,7 +429,6 @@
   z-index: 2;
 }
 
-
 /* Folder */
 
 .folder-content {
@@ -475,7 +455,6 @@
     13px 13px 0 rgba(0, 0, 0, 0.1);
 }
 
-
 /* =====================================
    FOLDER SECTIONS
 ===================================== */
@@ -489,7 +468,6 @@
 
   align-items: start;
 }
-
 
 /* Icons */
 
@@ -513,7 +491,6 @@
 
   transform: rotate(-3deg);
 }
-
 
 /* Text */
 
@@ -556,7 +533,6 @@
   line-height: 1.6;
 }
 
-
 /* =====================================
    FOLDER BUTTON
 ===================================== */
@@ -592,7 +568,6 @@
   box-shadow: 2px 2px 0 var(--black);
 }
 
-
 /* Password */
 
 .password-button {
@@ -600,7 +575,6 @@
 
   color: var(--black);
 }
-
 
 /* =====================================
    FOLDER DIVIDER
@@ -639,7 +613,6 @@
   white-space: nowrap;
 }
 
-
 /* =====================================
    DELETE SECTION
 ===================================== */
@@ -674,7 +647,6 @@
   color: #805c5c;
 }
 
-
 /* Delete button */
 
 .delete-button {
@@ -695,13 +667,11 @@
   box-shadow: 2px 2px 0 #7f2929;
 }
 
-
 /* =====================================
    MOBILE
 ===================================== */
 
 @media (max-width: 900px) {
-
   .profile-content {
     grid-template-columns: 1fr;
 
@@ -713,16 +683,13 @@
 
     justify-content: center;
   }
-
 }
-
 
 /* =====================================
    MOBILE
 ===================================== */
 
 @media (max-width: 600px) {
-
   .account-page {
     width: 94%;
 
@@ -736,7 +703,6 @@
   .account-header h1 {
     letter-spacing: -2px;
   }
-
 
   /* Wooden board */
 
@@ -760,7 +726,6 @@
 
     font-size: 40px;
   }
-
 
   /* Folder */
 
@@ -798,16 +763,13 @@
   .delete-section {
     padding: 17px;
   }
-
 }
-
 
 /* =====================================
    VERY SMALL SCREENS
 ===================================== */
 
 @media (max-width: 400px) {
-
   .account-page {
     width: 95%;
   }
@@ -827,5 +789,4 @@
     padding-left: 17px;
     padding-right: 17px;
   }
-
 }

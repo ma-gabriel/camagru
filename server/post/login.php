@@ -1,7 +1,7 @@
 <?php
 
 session_start();
-require_once 'db_config/create_user_table.php';
+require_once 'config/create_user_table.php';
 
 header('Content-Type: application/json');
 
@@ -12,14 +12,14 @@ $password = $_POST['password'] ?? '';
 if (empty($username) || empty($password)) {
     echo json_encode([
         'success' => false,
-        'status' => 'missing_fields'
+        'error' => 'missing_fields'
     ]);
     exit;
 }
 
 // STEP 1: Find user using username only
 $sth = $db->prepare(
-    'SELECT * FROM users WHERE username = :username LIMIT 1'
+    'SELECT * FROM users WHERE username = :username AND activated = 1 LIMIT 1'
 );
 
 $sth->execute([
@@ -32,16 +32,17 @@ $user = $sth->fetch(PDO::FETCH_ASSOC);
 if ($user === false) {
     echo json_encode([
         'success' => false,
-        'status' => 'user_not_found'
+        'error' => 'wrong username'
     ]);
     exit;
 }
 
 // STEP 3: Verify password against stored hash
-if (!password_verify($password, $user['password'] . getenv('PASSWORD_PEPPER') ?? '')) {
+$pepper = getenv('PASSWORD_PEPPER') ?? '';
+if (!password_verify($password . $pepper, $user['password'])) {
     echo json_encode([
         'success' => false,
-        'status' => 'wrong_password'
+        'error' => 'wrong password'
     ]);
     exit;
 }
@@ -49,12 +50,10 @@ if (!password_verify($password, $user['password'] . getenv('PASSWORD_PEPPER') ??
 // STEP 4: Login successful
 session_regenerate_id(true);
 
-$_SESSION['username'] = $user['username'];
-$_SESSION['email'] = $user['email'];
+$_SESSION['user_id'] = $user['id'];
 
 echo json_encode([
-    'success' => true,
-    'status' => 'success'
+    'success' => true
 ]);
 
 exit;

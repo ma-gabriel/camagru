@@ -7,7 +7,8 @@
     <title>Discover</title>
     <link rel="stylesheet" href="/main.css" />
     <link rel="stylesheet" href="/style.css" />
-    <script src="/main.js" defer></script>
+    <script src="/main.js" type="module" defer></script>
+    <link rel="preload" as="image" href="/_pfp/no-account.png">
   </head>
 
   <body>
@@ -29,10 +30,11 @@
 
         <div class="account-menu">
           <button class="avatar-button" aria-label="Open account menu">
-            <span class="avatar">A</span>
+            <img href="/account" class="avatar" id="top-right-pfp" src="/_pfp/no-account.png" />
           </button>
 
           <div class="account-dropdown">
+
             <a href="/account" class="dropdown-item">
               <span>♙</span>
               Account
@@ -40,10 +42,14 @@
 
             <div class="dropdown-divider"></div>
 
-            <button type="button" class="dropdown-item logout-item" id="logout-button">
-  <span>↪</span>
-  Log out
-</button>
+            <button
+              type="button"
+              class="dropdown-item logout-item"
+              id="logout-button"
+            >
+              <span>↪</span>
+              Log out
+            </button>
           </div>
         </div>
       </div>

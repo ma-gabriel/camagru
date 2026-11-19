@@ -1,4 +1,4 @@
 <?php
 
-require_once 'db_config/create_user_table.php';
+require_once 'config/create_user_table.php';
 echo 'freud';

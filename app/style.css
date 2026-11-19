@@ -590,7 +590,7 @@
 
   border-radius: 50%;
 
-  background: #f0f0f0;
+  background: var(--blue);
   color: #333333;
 
   font-size: 14px;

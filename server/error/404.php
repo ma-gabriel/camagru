@@ -1,3 +1,3 @@
 <?php
 
-echo 'you lost ?';
+echo '{"success": false, "error": "404 dumbass"}';

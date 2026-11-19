@@ -179,6 +179,36 @@
   text-decoration: underline;
 }
 
+/* =====================================
+   LOGIN HELP LINK
+===================================== */
+
+.login-help-link {
+  display: block;
+
+  margin-top: 18px;
+
+  text-align: center;
+
+  color: var(--gray);
+
+  font-size: 11px;
+
+  text-decoration: none;
+
+  transition: 0.15s;
+}
+
+.login-help-link span {
+  color: var(--black);
+
+  font-weight: bold;
+}
+
+.login-help-link:hover span {
+  text-decoration: underline;
+}
+
 
 /* =====================================
    INPUTS

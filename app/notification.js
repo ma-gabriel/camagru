@@ -21,19 +21,19 @@ export function showNotification(message, type = "error", title = null) {
   // Set title and icon depending on type
   const settings = {
     error: {
-      title: "Oops!",
+      title: "Nope",
       icon: "!"
     },
     success: {
-      title: "Awesome!",
+      title: "Awesome",
       icon: "✓"
     },
     warning: {
-      title: "Careful!",
+      title: "Careful !",
       icon: "⚠"
     },
     info: {
-      title: "Hey!",
+      title: "Hey !",
       icon: "i"
     }
   };
@@ -54,9 +54,8 @@ export function showNotification(message, type = "error", title = null) {
   }, 4000);
 }
 
-function hideNotification() {
+export function hideNotification() {
   const notification = document.getElementById("notification");
-
   notification.classList.remove("show");
 }
 

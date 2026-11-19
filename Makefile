@@ -11,8 +11,9 @@ build:
 	mkdir -p data/images
 	mkdir -p data/database
 	mkdir -p data/profile_pictures
-	cp app/default_pfp.png data/profile_pictures/default.png
+	cp app/default_pfps/* data/profile_pictures
 	chmod 777 data/database
+	chmod 777 data/profile_pictures
 	$(DOCKER_COMPOSE) -f $(DOCKER_TARGET) build
 
 .PHONY: start

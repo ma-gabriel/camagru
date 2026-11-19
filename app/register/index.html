@@ -9,7 +9,8 @@
     <link rel="stylesheet" href="/register/style.css" />
     <link rel="stylesheet" href="/notification.css" />
     <script src="/register/register.js" type="module" defer></script>
-    <script src="/main.js" defer></script>
+    <script src="/main.js" type="module" defer></script>
+    <link rel="preload" as="image" href="/_pfp/no-account.png">
   </head>
 
   <body>
@@ -31,10 +32,11 @@
 
         <div class="account-menu">
           <button class="avatar-button" aria-label="Open account menu">
-            <span class="avatar">A</span>
+            <img href="/account" class="avatar" id="top-right-pfp" src="/_pfp/no-account.png" />
           </button>
 
           <div class="account-dropdown">
+
             <a href="/account" class="dropdown-item">
               <span>♙</span>
               Account
@@ -62,9 +64,7 @@
       <section class="register-card">
         <div class="register-header">
           <span class="register-label"> JOIN THE FUN </span>
-
           <h1>Let's make something!</h1>
-
           <p>
             Create your account and start sharing your weird, wonderful
             pictures.
