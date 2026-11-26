@@ -1,6 +1,6 @@
 <?php
 
-require_once 'config/create_user_table.php';
+require_once 'config/create_db.php';
 require_once 'config/mail_config.php';
 
 header('Content-Type: application/json');

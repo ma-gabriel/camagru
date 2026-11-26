@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>verify</title>
+    <link rel="stylesheet" href="/main.css" />
+    <link rel="stylesheet" href="confirm_account_deletion/style.css" />
+    <script src="/main.js" type="module" defer></script>
+    <script src="/confirm_account_deletion/confirm_account_deletion.js" type="module" defer></script>
+    <link rel="preload" as="image" href="/_pfp/no-account.png" />
+  </head>
+
+  <body>
+    <!-- Header -->
+    <header class="header">
+      <div class="logo">
+        <span class="logo-dot"></span>
+        <a href="/">Camagru</a>
+      </div>
+
+      <nav class="nav">
+        <a href="/">Explore</a>
+        <a href="#">Collections</a>
+        <a href="/post">Post</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-button" aria-label="Liked posts">♡</button>
+
+        <div class="account-menu">
+          <button class="avatar-button" aria-label="Open account menu">
+            <img
+              href="/account"
+              class="avatar"
+              id="top-right-pfp"
+              src="/_pfp/no-account.png"
+            />
+          </button>
+
+          <div class="account-dropdown">
+            <a href="/account" class="dropdown-item">
+              <span>♙</span>
+              Account
+            </a>
+
+            <div class="dropdown-divider"></div>
+
+            <button
+              type="button"
+              class="dropdown-item logout-item"
+              id="logout-button"
+            >
+              <span>↪</span>
+              Log out
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+    <main class="help-page">
+      <div class="help-decoration help-decoration-left">✦</div>
+      <div class="help-decoration help-decoration-right">★</div>
+
+      <section class="help-card">
+        <div class="help-header">
+          <span class="help-label" id="confirmation-label">
+            EMAIL VERIFICATION
+          </span>
+
+          <h1 id="confirmation-title">Checking your link...</h1>
+
+          <p id="confirmation-description">
+            Please wait while we verify your email confirmation.
+          </p>
+        </div>
+
+        <div class="confirmation-content">
+          <div class="confirmation-icon" id="confirmation-icon">✉</div>
+
+          <p id="confirmation-message" aria-live="polite">
+            Verifying your confirmation link...
+          </p>
+
+          <a
+            href="/account"
+            class="help-submit confirmation-button"
+            id="confirmation-button"
+            hidden
+          >
+            Back to account →
+          </a>
+        </div>
+
+        <div class="help-divider">
+          <span>CAMAGRU</span>
+        </div>
+
+        <div class="help-back">
+          <p>Want to go somewhere else?</p>
+          <a href="/">Back to homepage →</a>
+        </div>
+      </section>
+    </main>
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="footer-left">
+        <span class="footer-logo">Camagru</span>
+        <span class="footer-copy">© 2026 Camagru</span>
+      </div>
+
+      <nav class="footer-nav">
+        <a href="/about">About</a>
+        <a href="/privacy">Privacy</a>
+        <a href="/terms">Terms</a>
+      </nav>
+    </footer>
+  </body>
+</html>

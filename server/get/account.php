@@ -1,7 +1,7 @@
 <?php
 
 session_start();
-require_once 'config/create_user_table.php';
+require_once 'config/create_db.php';
 
 header('Content-Type: application/JSON');
 

@@ -667,6 +667,38 @@
   box-shadow: 2px 2px 0 #7f2929;
 }
 
+.new-email {
+  width: 100%;
+  max-width: 400px;
+  padding: 12px 15px;
+  margin: 15px 0;
+  
+  font-size: 14px;
+  font-family: inherit;
+  color: #333;
+
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.new-email::placeholder {
+  color: #aaa;
+}
+
+.new-email:focus {
+  border-color: #8b6cef;
+  box-shadow: 0 0 0 3px rgba(139, 108, 239, 0.12);
+}
+
+.new-email:disabled {
+  background: #f5f5f5;
+  cursor: not-allowed;
+}
+
 /* =====================================
    MOBILE
 ===================================== */

@@ -1,0 +1,556 @@
+/* ===================================== HELP PAGE ===================================== */
+
+.help-page {
+  min-height: calc(100vh - 75px);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  position: relative;
+
+  padding: 70px 20px;
+
+  overflow: hidden;
+}
+
+/* ===================================== CARD ===================================== */
+
+.help-card {
+  position: relative;
+
+  width: min(490px, 100%);
+
+  padding: 38px;
+
+  background: var(--white);
+
+  border: 4px solid var(--black);
+
+  border-radius: 7px;
+
+  box-shadow:
+    7px 7px 0 var(--black),
+    12px 12px 0 rgba(0, 0, 0, 0.08);
+
+  transform: rotate(-1deg);
+
+  z-index: 2;
+}
+
+.help-card::before {
+  content: "";
+
+  position: absolute;
+
+  top: -13px;
+  left: 50%;
+
+  width: 22px;
+  height: 22px;
+
+  transform: translateX(-50%);
+
+  background: var(--pink);
+
+  border: 3px solid var(--black);
+
+  border-radius: 50%;
+
+  box-shadow: 2px 2px 0 var(--black);
+}
+
+/* ===================================== HEADER ===================================== */
+
+.help-header {
+  margin-bottom: 30px;
+
+  text-align: center;
+}
+
+.help-label {
+  display: inline-block;
+
+  margin-bottom: 15px;
+
+  padding: 5px 10px;
+
+  background: var(--blue);
+
+  border: 3px solid var(--black);
+
+  border-radius: 9px;
+
+  font-size: 10px;
+  font-weight: bold;
+
+  box-shadow: 3px 3px 0 var(--black);
+
+  transform: rotate(2deg);
+}
+
+.help-header h1 {
+  margin-bottom: 12px;
+
+  font-size: 36px;
+
+  line-height: 1;
+
+  letter-spacing: -2px;
+}
+
+.help-header p {
+  max-width: 340px;
+
+  margin: auto;
+
+  color: var(--gray);
+
+  font-size: 13px;
+
+  line-height: 1.6;
+}
+
+/* ===================================== OPTIONS ===================================== */
+
+.help-options {
+  display: flex;
+  flex-direction: column;
+
+  gap: 13px;
+}
+
+.help-option {
+  background: white;
+
+  border: 3px solid var(--black);
+
+  border-radius: 10px;
+
+  box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.12);
+
+  overflow: hidden;
+
+  transition:
+    transform 0.15s,
+    box-shadow 0.15s;
+}
+
+.help-option[open] {
+  box-shadow: 4px 4px 0 var(--black);
+}
+
+/* ===================================== SUMMARY ===================================== */
+
+.help-option summary {
+  display: flex;
+  align-items: center;
+
+  gap: 13px;
+
+  padding: 14px;
+
+  cursor: pointer;
+
+  list-style: none;
+}
+
+.help-option summary::-webkit-details-marker {
+  display: none;
+}
+
+.help-option summary:hover {
+  background: #fffef9;
+}
+
+.help-option-icon {
+  width: 43px;
+  height: 43px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  border: 3px solid var(--black);
+
+  border-radius: 9px;
+
+  font-size: 20px;
+
+  box-shadow: 2px 2px 0 var(--black);
+}
+
+.help-option-icon.pink {
+  background: var(--pink);
+}
+
+.help-option-icon.blue {
+  background: var(--blue);
+}
+
+.help-option-icon.yellow {
+  background: var(--yellow);
+}
+
+.help-option-content {
+  flex: 1;
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 5px;
+}
+
+.help-option-content strong {
+  font-size: 14px;
+}
+
+.help-option-content small {
+  color: var(--gray);
+
+  font-size: 11px;
+}
+
+.help-arrow {
+  font-size: 21px;
+
+  font-weight: bold;
+
+  transition: transform 0.2s;
+}
+
+.help-option[open] .help-arrow {
+  transform: rotate(90deg);
+}
+
+/* ===================================== FORMS ===================================== */
+
+.help-form {
+  display: flex;
+  flex-direction: column;
+
+  gap: 12px;
+
+  padding: 16px;
+
+  border-top: 2px dashed #ddd;
+
+  animation: help-appear 0.2s ease;
+}
+
+@keyframes help-appear {
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.help-form p {
+  margin-bottom: 5px;
+
+  color: var(--gray);
+
+  font-size: 12px;
+
+  line-height: 1.6;
+}
+
+.help-form label {
+  font-size: 12px;
+
+  font-weight: bold;
+}
+
+.help-form input {
+  width: 100%;
+
+  padding: 12px;
+
+  background: white;
+
+  border: 3px solid var(--black);
+
+  border-radius: 9px;
+
+  color: var(--black);
+
+  font-family: inherit;
+
+  font-size: 13px;
+
+  outline: none;
+
+  box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.12);
+
+  transition: 0.15s;
+}
+
+.help-form input:focus {
+  transform: translate(-1px, -1px);
+
+  box-shadow: 5px 5px 0 var(--black);
+
+  background: #fffef9;
+}
+
+/* ===================================== SUBMIT BUTTON ===================================== */
+
+.help-submit {
+  width: 100%;
+
+  padding: 12px;
+
+  background: var(--black);
+
+  color: white;
+
+  border: 3px solid var(--black);
+
+  border-radius: 9px;
+
+  font-family: inherit;
+
+  font-size: 13px;
+
+  font-weight: bold;
+
+  cursor: pointer;
+
+  box-shadow: 4px 4px 0 var(--pink);
+
+  transition: 0.15s;
+}
+
+.help-submit:hover {
+  transform: translate(2px, 2px);
+
+  box-shadow: 2px 2px 0 var(--pink);
+}
+
+.help-submit:disabled {
+  opacity: 0.6;
+
+  cursor: not-allowed;
+}
+
+/* ===================================== DIVIDER ===================================== */
+
+.help-divider {
+  display: flex;
+  align-items: center;
+
+  gap: 12px;
+
+  margin: 30px 0 20px;
+
+  color: #999;
+
+  font-size: 9px;
+
+  font-weight: bold;
+
+  letter-spacing: 1px;
+}
+
+.help-divider::before,
+.help-divider::after {
+  content: "";
+
+  height: 2px;
+
+  flex: 1;
+
+  background: #ddd;
+}
+
+/* ===================================== BACK TO LOGIN ===================================== */
+
+.help-back {
+  text-align: center;
+}
+
+.help-back p {
+  margin-bottom: 7px;
+
+  color: var(--gray);
+
+  font-size: 12px;
+}
+
+.help-back a {
+  color: var(--black);
+
+  font-size: 14px;
+
+  font-weight: bold;
+
+  text-decoration: none;
+}
+
+.help-back a:hover {
+  text-decoration: underline;
+}
+
+/* ===================================== REGISTER ===================================== */
+
+.help-register {
+  display: flex;
+  justify-content: center;
+
+  gap: 5px;
+
+  margin-top: 22px;
+
+  padding-top: 17px;
+
+  border-top: 2px dashed #ddd;
+
+  font-size: 11px;
+}
+
+.help-register span {
+  color: var(--gray);
+}
+
+.help-register a {
+  color: var(--black);
+
+  font-weight: bold;
+
+  text-decoration: none;
+}
+
+.help-register a:hover {
+  text-decoration: underline;
+}
+
+/* ===================================== DECORATIONS ===================================== */
+
+.help-decoration {
+  position: absolute;
+
+  pointer-events: none;
+
+  font-size: 70px;
+
+  -webkit-text-stroke: 3px var(--black);
+}
+
+.help-decoration-left {
+  left: 13%;
+  top: 25%;
+
+  color: var(--pink);
+
+  transform: rotate(-15deg);
+}
+
+.help-decoration-right {
+  right: 13%;
+  bottom: 20%;
+
+  color: var(--blue);
+
+  transform: rotate(15deg);
+}
+
+/* ===================================== MOBILE ===================================== */
+
+@media (max-width: 600px) {
+  .help-page {
+    padding: 45px 18px;
+  }
+
+  .help-card {
+    padding: 28px 22px;
+  }
+
+  .help-header h1 {
+    font-size: 31px;
+  }
+
+  .help-decoration {
+    display: none;
+  }
+
+  .help-option summary {
+    padding: 12px;
+  }
+
+  .help-option-icon {
+    width: 39px;
+    height: 39px;
+  }
+}
+
+
+/* ===================================== CONFIRMATION ===================================== */
+
+.confirmation-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  gap: 18px;
+
+  text-align: center;
+}
+
+.confirmation-icon {
+  width: 85px;
+  height: 85px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: var(--blue);
+
+  border: 4px solid var(--black);
+  border-radius: 18px;
+
+  font-size: 38px;
+
+  box-shadow: 5px 5px 0 var(--black);
+
+  transform: rotate(-5deg);
+}
+
+.confirmation-icon.success {
+  background: #b8f2c8;
+}
+
+.confirmation-icon.error {
+  background: var(--pink);
+}
+
+.confirmation-content p {
+  max-width: 330px;
+
+  color: var(--gray);
+
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.confirmation-button {
+  display: block;
+
+  margin-top: 10px;
+
+  color: white;
+
+  text-align: center;
+  text-decoration: none;
+}
+
+.confirmation-button[hidden] {
+  display: none;
+}

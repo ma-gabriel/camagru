@@ -3,13 +3,13 @@
 function sendVerificationEmail(string $email, string $username, string $token): bool
 {
     $baseUrl = rtrim(
-        getenv('APP_BASE_URL') ?: 'https://camagru.gaeym.com',
+        getenv('APP_BASE_URL') ?: 'http://localhost:8000',
         '/'
     );
 
     $from = getenv('MAIL_FROM') ?: 'noreply@gaeym.com';
 
-    $verificationUrl = $baseUrl . '/_backend/verify?token=' . urlencode($token);
+    $verificationUrl = $baseUrl . '/verify?token=' . urlencode($token);
 
     $subject = 'Verify your Camagru account';
 
@@ -47,7 +47,7 @@ Camagru
 function sendWarningEmail(string $email): bool
 {
     $baseUrl = rtrim(
-        getenv('APP_BASE_URL') ?: 'https://camagru.gaeym.com',
+        getenv('APP_BASE_URL') ?: 'http://localhost:8000',
         '/'
     );
     $from = getenv('MAIL_FROM') ?: 'noreply@gaeym.com';
@@ -85,11 +85,11 @@ function sendResetPasswordEmail(string $email, string $username, string $token):
 {
 
     // Build reset URL
-    $resetUrl = (getenv('APP_BASE_URL') ?: 'https://camagru.gaeym.com') . '?token=' . urlencode($token);
+    $resetUrl = (getenv('APP_BASE_URL') ?: 'http://localhost:8000') . '?token=' . urlencode($token);
 
     // Email
     $subject = 'Camagru - Password reset';
-
+    $from = getenv('MAIL_FROM') ?: 'noreply@gaeym.com';
     $message = "
 Hello $username,
 
@@ -107,23 +107,16 @@ Camagru
 ";
 
     $headers = [
-        'From' => 'Camagru <noreply@gaeym.com>',
-        'Reply-To' => 'support@gaeym.com',
-        'Content-Type' => 'text/plain; charset=UTF-8',
-        'X-Mailer' => 'PHP/' . PHP_VERSION
+        "From: Camagru <$from>",
+        "Reply-To: $from",
+        "MIME-Version: 1.0",
+        "Content-Type: text/plain; charset=UTF-8"
     ];
 
-    $headerString = '';
-
-    foreach ($headers as $key => $value) {
-        $headerString .= "$key: $value\r\n";
-    }
-
-    // Send email
     return mail(
         $email,
         $subject,
         $message,
-        $headerString
+        implode("\r\n", $headers)
     );
 }

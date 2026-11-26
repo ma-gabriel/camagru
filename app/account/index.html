@@ -121,8 +121,7 @@
                   type="text"
                   id="nickname"
                   name="nickname"
-                  value="Alex"
-                  placeholder="Your nickname"
+                  placeholder="root"
                   maxlength="30"
                   required
                 />
@@ -148,27 +147,35 @@
           <!-- =====================================
            PASSWORD
       ====================================== -->
-
           <div class="folder-section password-section">
-            <div class="folder-section-icon">🔒</div>
+            <div class="folder-section-icon">📧</div>
 
             <div class="folder-section-content">
-              <span class="folder-section-label"> PASSWORD </span>
+              <span class="folder-section-label">EMAIL ADDRESS</span>
 
-              <h2>Change your password?</h2>
+              <h2>Change your email?</h2>
 
               <p>
-                We'll send you an email with a secure link so you can choose a
-                new password.
+                Enter your new email address. We'll send confirmation links to
+                both your current and new email addresses.
               </p>
 
-              <button
-                type="button"
-                class="folder-action-button password-button"
-              >
-                Send password reset email
-                <span>→</span>
-              </button>
+              <form id="email-change-form">
+                <input
+                  type="email"
+                  class="new-email"
+                  name="new_email"
+                  id="new_email"
+                  placeholder="Enter your new email address"
+                  required
+                  autocomplete="email"
+                />
+
+                <button type="submit" class="folder-action-button email-button">
+                  Change email
+                  <span>→</span>
+                </button>
+              </form>
             </div>
           </div>
 
@@ -192,10 +199,11 @@
 
               <p>
                 This will permanently delete your account and all associated
-                data. Once it's gone, it cannot be recovered.
+                data. Once it's gone, it cannot be recovered. I mean, after the
+                mail confirmation of course
               </p>
 
-              <button type="button" class="folder-action-button delete-button">
+              <button type="button" id="delete-button" class="folder-action-button delete-button">
                 Delete my account
                 <span>×</span>
               </button>

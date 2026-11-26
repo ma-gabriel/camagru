@@ -1,12 +1,13 @@
 const usernameElement = document.getElementById("username");
-const usernameForm = document.getElementById('profile-form');
+const usernameForm = document.getElementById("profile-form");
 const pfpElement = document.getElementById("pfp");
-
+const emailForm = document.getElementById("email-change-form");
+const deleteButton = document.getElementById("delete-button");
 const changePictureButton = document.getElementById("change-picture-button");
 const pictureInput = document.getElementById("profile-picture-input");
 
-import { showNotification } from "/notification.js"
-import { changePfp } from "/main.js"
+import { showNotification } from "/notification.js";
+import { changePfp } from "/main.js";
 
 // Load account information
 fetch("/_backend/account")
@@ -95,55 +96,100 @@ pictureInput.addEventListener("change", async () => {
   }
 });
 
+document.addEventListener("DOMContentLoaded", () => {
+  const usernameInput = document.getElementById("nickname");
+  const saveButton = usernameForm.querySelector(".save-profile-button");
 
-document.addEventListener('DOMContentLoaded', () => {
-    const usernameInput = document.getElementById('nickname');
-    const saveButton = usernameForm.querySelector('.save-profile-button');
+  usernameForm.addEventListener("submit", async (e) => {
+    e.preventDefault();
 
-    usernameForm.addEventListener('submit', async (e) => {
-        e.preventDefault();
+    const nickname = usernameInput.value.trim();
 
-        const nickname = usernameInput.value.trim();
+    if (!nickname) {
+      alert("Please enter a nickname.");
+      return;
+    }
 
-        if (!nickname) {
-            alert('Please enter a nickname.');
-            return;
-        }
+    if (nickname.length > 30) {
+      alert("Your nickname cannot exceed 30 characters.");
+      return;
+    }
 
-        if (nickname.length > 30) {
-            alert('Your nickname cannot exceed 30 characters.');
-            return;
-        }
+    saveButton.disabled = true;
 
-        saveButton.disabled = true;
+    try {
+      const response = await fetch("_backend/username", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/x-www-form-urlencoded",
+        },
+        body: new URLSearchParams({
+          nickname: nickname,
+        }),
+      });
 
-        try {
-            const response = await fetch('_backend/username', {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/x-www-form-urlencoded'
-                },
-                body: new URLSearchParams({
-                    nickname: nickname
-                })
-            });
+      const data = await response.json();
 
-            const data = await response.json();
+      if (!data.success) {
+        showNotification(data.error || "Something went wrong.");
+        return;
+      }
 
-            if (!data.success) {
-                showNotification(data.error || 'Something went wrong.');
-                return;
-            }
+      showNotification("now called " + nickname, "success", "username updated");
+      usernameElement.innerText = nickname;
+    } catch (error) {
+      console.error(error);
+      showNotification("A server error occurred. Please try again.");
+    } finally {
+      saveButton.disabled = false;
+    }
+  });
+});
 
-            showNotification('now called ' + nickname, 'success', 'username updated');
-            usernameElement.innerText = nickname;
+emailForm.addEventListener("submit", async (e) => {
+  e.preventDefault();
 
-        } catch (error) {
-            console.error(error);
-            showNotification('A server error occurred. Please try again.');
-        } finally {
-            saveButton.disabled = false;
-        }
+  const button = emailForm.querySelector("button");
+  const formData = new FormData(emailForm);
+  button.disabled = true;
+
+  try {
+    const response = await fetch("_backend/request_email_change", {
+      method: "POST",
+      body: formData,
     });
 
+    const data = await response.json();
+
+    if (data.success) {
+      showNotification(
+        "Confirmation links have been sent to both email addresses.",
+        "success",
+      );
+      emailForm.reset();
+    } else {
+      showNotification(data.error);
+    }
+  } catch (error) {
+    showNotification("something went wrong");
+  } finally {
+    button.disabled = false;
+  }
+});
+
+deleteButton.addEventListener("click", () => {
+  fetch("_backend/request_account_delete", { method: "POST" })
+    .then((res) => res.json())
+    .then((res) => {
+      if (res.success) {
+        showNotification("you should have received a mail", "success");
+        return;
+      }
+      showNotification(res.error ?? "something failed, try again please");
+      console.error(err.message);
+    })
+    .catch((err) => {
+      showNotification("Something failed, try again please");
+      console.error(err.message);
+    });
 });
