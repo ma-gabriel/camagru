@@ -4,11 +4,13 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <title>post</title>
+    <title>new</title>
     <link rel="stylesheet" href="/main.css" />
-    <link rel="stylesheet" href="/post/style.css" />
+    <link rel="stylesheet" href="/new/style.css" />
     <script src="/main.js" type="module" defer></script>
-    <link rel="preload" as="image" href="/_pfp/no-account.png">
+    <link rel="preload" as="image" href="/_pfp/no-account.png" />
+    <script src="publish/draft-storage.js" defer></script>
+    <script src="new/new.js" defer></script>
   </head>
 
   <body>
@@ -22,7 +24,7 @@
       <nav class="nav">
         <a href="/">Explore</a>
         <a href="#">Collections</a>
-        <a href="/post">Post</a>
+        <a href="/edit">Post</a>
       </nav>
 
       <div class="header-actions">
@@ -30,11 +32,15 @@
 
         <div class="account-menu">
           <button class="avatar-button" aria-label="Open account menu">
-            <img href="/account" class="avatar" id="top-right-pfp" src="/_pfp/no-account.png" />
+            <img
+              href="/account"
+              class="avatar"
+              id="top-right-pfp"
+              src="/_pfp/no-account.png"
+            />
           </button>
 
           <div class="account-dropdown">
-
             <a href="/account" class="dropdown-item">
               <span>♙</span>
               Account
@@ -55,9 +61,9 @@
       </div>
     </header>
 
-    <main class="create-page">
+    <main class="create-page" id="create-page">
       <!-- Intro -->
-      <section class="create-intro">
+      <section class="create-intro" id="create-intro">
         <span class="create-label">STEP 01</span>
 
         <h1>Make something!</h1>
@@ -70,7 +76,7 @@
       </section>
 
       <!-- Creation area -->
-      <section class="creation-area">
+      <section class="creation-area" id="creation-area">
         <!-- Webcam -->
         <article class="creation-card webcam-card">
           <div class="card-pin"></div>
@@ -84,24 +90,17 @@
             </div>
           </div>
 
-          <div class="webcam-preview">
-            <!--
-              This is where the <video> element will eventually go.
-
-              For now it is only a visual placeholder.
-            -->
-
-            <div class="camera-placeholder">
-              <div class="camera-icon">◎</div>
-
-              <strong>Your camera goes here</strong>
-
-              <span> Camera preview will appear here </span>
-            </div>
+          <div
+            class="webcam-preview camera-placeholder"
+            id="camera-placeholder"
+          >
+            <video id="camera-video" autoplay playsinline muted></video>
           </div>
 
+          <p id="camera-error" role="alert"></p>
+
           <div class="camera-controls">
-            <button class="camera-button" type="button">
+            <button class="camera-button" id="camera-button" type="button">
               <span class="camera-button-icon">●</span>
               Take picture
             </button>
@@ -125,27 +124,67 @@
               <p>Choose something from your computer</p>
             </div>
           </div>
-
-          <!-- Drop zone -->
-          <label class="drop-zone">
-            <input type="file" accept="image/*" class="file-input" />
+          <label class="drop-zone" id="drop-zone">
+            <input
+              type="file"
+              accept="image/jpeg,image/avif,image/png,image/gif,image/webp,image/apng"
+              class="file-input"
+              id="image-input"
+            />
 
             <div class="drop-icon">↑</div>
 
             <strong>Drop your image here</strong>
 
-            <span> or click to browse your computer </span>
-
-            <small> PNG, JPG or WEBP </small>
+            <span>or click to browse your computer</span>
+            <small>JPG · AVIF · PNG · GIF · WEBP · APNG</small>
           </label>
+
+          <p id="upload-error" role="alert"></p>
         </article>
+      </section>
+      <section
+        class="image-preview-section"
+        id="image-preview-container"
+        hidden
+      >
+        <div class="preview-heading">
+          <span class="create-label">STEP 02</span>
+          <h2>Looking good! <span>✦</span></h2>
+          <p>Your image is ready for its makeover.</p>
+        </div>
+
+        <div class="preview-card">
+          <div class="preview-image-wrapper">
+            <img id="image-preview" alt="Your selected image" />
+          </div>
+
+          <div class="preview-info">
+            <span class="preview-status">✓ IMAGE READY</span>
+
+            <p id="image-details"></p>
+
+            <div class="preview-actions">
+              <button type="button" id="remove-image" class="remove-button">
+                ✕ Remove
+              </button>
+
+              <button type="button" id="change-image" class="change-button">
+                ↥ Change image
+              </button>
+              <button type="button" id="try-again" class="try-again-button">
+                ↻ New photo
+              </button>
+            </div>
+          </div>
+        </div>
       </section>
 
       <!-- Next step -->
       <section class="creation-next">
         <p>You can add filters and edits on the next step.</p>
 
-        <button class="next-button" type="button">
+        <button class="next-button" id="next-button" type="button" disabled>
           Continue to edit
           <span>→</span>
         </button>

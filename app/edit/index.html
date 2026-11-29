@@ -8,7 +8,9 @@
     <link rel="stylesheet" href="/main.css" />
     <link rel="stylesheet" href="/edit/style.css" />
     <script src="/main.js" type="module" defer></script>
-    <link rel="preload" as="image" href="/_pfp/no-account.png">
+    <link rel="preload" as="image" href="/_pfp/no-account.png" />
+    <script src="publish/draft-storage.js" defer></script>
+    <script src="edit/edit.js" defer></script>
   </head>
 
   <body>
@@ -30,11 +32,15 @@
 
         <div class="account-menu">
           <button class="avatar-button" aria-label="Open account menu">
-            <img href="/account" class="avatar" id="top-right-pfp" src="/_pfp/no-account.png" />
+            <img
+              href="/account"
+              class="avatar"
+              id="top-right-pfp"
+              src="/_pfp/no-account.png"
+            />
           </button>
 
           <div class="account-dropdown">
-
             <a href="/account" class="dropdown-item">
               <span>♙</span>
               Account
@@ -42,15 +48,26 @@
 
             <div class="dropdown-divider"></div>
 
-            <button type="button" class="dropdown-item logout-item" id="logout-button">
-  <span>↪</span>
-  Log out
-</button>
+            <button
+              type="button"
+              class="dropdown-item logout-item"
+              id="logout-button"
+            >
+              <span>↪</span>
+              Log out
+            </button>
           </div>
         </div>
       </div>
     </header>
     <main class="editor-page">
+      <input
+        type="file"
+        id="add-image-input"
+        accept="image/jpeg,image/png,image/webp,image/avif"
+        hidden
+      />
+
       <!-- =====================================
        EDITOR HEADER
   ====================================== -->
@@ -70,20 +87,18 @@
       <section class="editor-board">
         <!-- Decorative pins -->
 
-        <div class="board-pin board-pin-top-left"></div>
-        <div class="board-pin board-pin-top-right"></div>
-
         <!-- =====================================
          CANVAS AREA
     ====================================== -->
-
-        <div class="editor-workspace">
-          <canvas
-            id="editor-canvas"
-            class="editor-canvas"
-            width="1200"
-            height="800"
-          ></canvas>
+        <div class="editor-workspace" id="editor-workspace">
+          <div class="document-hint">✂ = FINAL IMAGE AREA</div>
+          <div class="editor-stage" id="editor-stage">
+            <canvas
+              id="editor-canvas"
+              class="editor-canvas"
+              aria-label="Image editing workspace"
+            ></canvas>
+          </div>
         </div>
 
         <!-- =====================================
@@ -94,64 +109,85 @@
           <div class="sidebar-header">
             <span>TOOLS</span>
           </div>
-
           <div class="editor-tool-grid">
-            <button type="button" class="editor-tool">
+            <button type="button" class="editor-tool" id="tool-add-image">
               <span class="tool-icon">+</span>
               <span>Add image</span>
             </button>
 
-            <button type="button" class="editor-tool">
+            <button type="button" class="editor-tool" id="tool-crop">
               <span class="tool-icon">↗</span>
               <span>Crop</span>
             </button>
 
-            <button type="button" class="editor-tool">
+            <button type="button" class="editor-tool" id="tool-text">
               <span class="tool-icon">T</span>
               <span>Text</span>
             </button>
 
-            <button type="button" class="editor-tool">
+            <button type="button" class="editor-tool" id="tool-draw">
+              <span class="tool-icon">✎</span>
+              <span>Draw</span>
+            </button>
+
+            <button type="button" class="editor-tool" id="tool-filter">
               <span class="tool-icon">◐</span>
               <span>Filter</span>
             </button>
 
-            <button type="button" class="editor-tool">
+            <button type="button" class="editor-tool" id="tool-adjust">
               <span class="tool-icon">◇</span>
               <span>Adjust</span>
             </button>
 
-            <button type="button" class="editor-tool">
-              <span class="tool-icon">↺</span>
-              <span>Rotate</span>
-            </button>
-
-            <button type="button" class="editor-tool">
-              <span class="tool-icon">⌗</span>
-              <span>Layers</span>
-            </button>
-
-            <button type="button" class="editor-tool">
+            <button type="button" class="editor-tool" id="tool-delete">
               <span class="tool-icon">⌫</span>
-              <span>Delete</span>
+              <span>Clear everything</span>
             </button>
           </div>
 
-          <!-- =====================================
-           HISTORY
-      ====================================== -->
+          <div class="editor-properties" id="editor-properties">
+            <div class="properties-header">
+              <span>PROPERTIES</span>
+            </div>
 
+            <div class="properties-content" id="properties-content">
+              <p class="properties-empty">
+                Select an object to edit its properties.
+              </p>
+            </div>
+          </div>
+
+          <div class="editor-layers">
+            <div class="layers-header">
+              <span>LAYERS</span>
+
+              <span id="layer-count">0</span>
+            </div>
+
+            <div id="layers-list" class="layers-list">
+              <!-- Generated by JavaScript -->
+            </div>
+          </div>
           <div class="editor-history">
-            <button type="button" class="history-button">↶ Undo</button>
+            <button type="button" class="history-button" id="undo-button">
+              ↶ Undo
+            </button>
 
-            <button type="button" class="history-button">↷ Redo</button>
+            <button type="button" class="history-button" id="redo-button">
+              ↷ Redo
+            </button>
           </div>
 
           <!-- =====================================
            CONTINUE
       ====================================== -->
 
-          <button type="button" class="publish-next-button">
+          <button
+            type="button"
+            id="continue-to-publish"
+            class="publish-next-button"
+          >
             <span>Continue to publish</span>
             <strong>→</strong>
           </button>

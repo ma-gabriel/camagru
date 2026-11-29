@@ -76,20 +76,18 @@
   position: relative;
 
   width: 100%;
-  height: 750px;
+  min-height: 750px;
 
   display: grid;
 
-  grid-template-columns: minmax(0, 1fr) 145px;
+  /* Give the sidebar enough room for its visual elements */
+  grid-template-columns: minmax(0, 1fr) 190px;
 
   background: radial-gradient(#dedede 1px, transparent 1px);
-
   background-size: 18px 18px;
-
-  background-color: #ffffff;
+  background-color: #fff;
 
   border: 5px solid var(--black);
-
   border-radius: 7px;
 
   box-shadow:
@@ -99,6 +97,7 @@
   transform: rotate(-0.2deg);
 
   overflow: hidden;
+  box-sizing: border-box;
 }
 
 /* =====================================
@@ -122,7 +121,7 @@
   z-index: 20;
 }
 
-.board-pin::after {
+.board-pin::before {
   content: "";
 
   position: absolute;
@@ -138,71 +137,86 @@
   border-radius: 50%;
 }
 
-.board-pin-top-left {
-  top: 15px;
-  left: 18px;
-
-  transform: rotate(-10deg);
-}
-
-.board-pin-top-right {
-  top: 15px;
-  right: 120px;
-
-  background: var(--blue);
-
-  transform: rotate(10deg);
-}
-
 /* =====================================
    CANVAS WORKSPACE
 ===================================== */
+
+/* =====================================
+   EDITOR WORKSPACE
+===================================== */
+
+.document-hint {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 6px 12px;
+  background: var(--yellow);
+  border: 2px solid var(--black);
+  border-radius: 7px;
+  box-shadow: 2px 2px 0 var(--black);
+  font-size: 10px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  z-index: 5;
+  white-space: nowrap;
+}
 
 .editor-workspace {
   position: relative;
 
   min-width: 0;
-  min-height: 0;
+  min-height: 500px;
 
   display: flex;
-
   align-items: center;
   justify-content: center;
 
-  padding: 35px;
-
-  overflow: hidden;
+  overflow: auto;
+  background: #d8d8d8;
 }
 
-/*
-  Actual HTML canvas.
+/* =====================================
+  EDITOR STAGE
+  ===================================== */
 
-  The canvas itself gets almost the
-  entire whiteboard.
-*/
+.editor-stage {
+  width: 100%;
+  height: 100%;
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  transition:
+    width 0.15s ease,
+    height 0.15s ease;
+}
+
+/* =====================================
+   EDITOR CANVAS
+===================================== */
 
 .editor-canvas {
   display: block;
 
-  width: 100%;
-  height: 100%;
+  box-shadow: 5px 5px 0 rgba(0, 0, 0, 0.2);
 
-  max-width: 100%;
-  max-height: 100%;
+  cursor: default;
 
-  background: transparent;
+  touch-action: none;
+  user-select: none;
+}
 
-  outline: none;
-
-  /*
-    Temporary visual indication of the
-    canvas boundaries.
-
-    Remove this once you start drawing
-    the actual image.
-  */
-
-  border: 3px dashed rgba(0, 0, 0, 0.15);
+.editor-canvas.dragging {
+  cursor: grabbing;
+}
+.editor-canvas.drawing,
+.editor-canvas.drawing.dragging {
+  cursor: crosshair !important;
 }
 
 /* =====================================
@@ -210,21 +224,193 @@
 ===================================== */
 
 .editor-sidebar {
-  position: relative;
+  box-sizing: border-box;
 
   min-width: 0;
+
+  padding: 20px 14px;
 
   display: flex;
 
   flex-direction: column;
 
-  padding: 25px 15px 20px;
+  gap: 20px;
 
-  background: rgba(255, 255, 255, 0.92);
+  background: var(--white);
 
   border-left: 4px solid var(--black);
 
-  z-index: 10;
+  overflow-y: auto;
+}
+
+
+/* =====================================
+DISABLED TOOLS
+===================================== */
+
+.editor-tool.active-tool {
+  outline: 3px dashed var(--black);
+  outline-offset: 3px;
+}
+
+#tool-filter {
+  background: linear-gradient(135deg, #ffe18a, #ff9c9c, #a5d8ff);
+}
+
+.editor-tool:disabled {
+    background: #dedede !important;
+
+    color: #999;
+
+    cursor: not-allowed;
+
+    opacity: 0.65;
+
+    transform: none !important;
+
+    box-shadow: 2px 2px 0 var(--black);
+}
+
+.editor-tool:disabled:hover {
+    transform: none;
+
+    box-shadow: 2px 2px 0 var(--black);
+}
+
+
+/* =====================================
+   PROPERTIES PANEL
+===================================== */
+
+.editor-properties {
+  padding-top: 15px;
+  border-top: 3px solid var(--black);
+}
+
+.properties-header {
+  margin-bottom: 15px;
+  text-align: center;
+}
+
+.properties-header span {
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+.properties-content {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+.properties-empty {
+  color: var(--gray);
+  font-size: 11px;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.property-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.property-group input[type="range"] {
+  cursor: pointer;
+  touch-action: pan-y;
+  user-select: none;
+}
+
+.property-group label {
+  font-size: 10px;
+  font-weight: bold;
+}
+
+.property-group input,
+.property-group select,
+.property-group textarea {
+  width: 100%;
+  min-width: 0;
+  padding: 8px;
+
+  border: 2px solid var(--black);
+  border-radius: 6px;
+
+  background: white;
+
+  font-family: inherit;
+  font-size: 11px;
+}
+
+.property-group textarea {
+  min-height: 65px;
+  resize: vertical;
+}
+
+.property-group input[type="color"] {
+  height: 36px;
+  padding: 3px;
+  cursor: pointer;
+}
+
+.property-group input[type="range"] {
+  padding: 0;
+  accent-color: var(--pink);
+}
+
+.property-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.property-toggle {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.property-toggle label {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 10px;
+  cursor: pointer;
+}
+
+.property-toggle input {
+  width: auto;
+  accent-color: var(--pink);
+}
+
+.property-value {
+  font-size: 10px;
+  color: var(--gray);
+  text-align: right;
+}
+
+/* =====================================
+   CANVAS INTERACTION
+===================================== */
+
+.editor-canvas {
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.editor-canvas.dragging {
+  cursor: grabbing;
+}
+
+/* Disable buttons when unavailable */
+
+.history-button:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+  box-shadow: none;
 }
 
 /* =====================================
@@ -259,6 +445,196 @@
   grid-template-columns: repeat(2, 1fr);
 
   gap: 9px;
+}
+/* =====================================
+   LAYERS PANEL
+===================================== */
+
+.editor-layers {
+  display: flex;
+  flex-direction: column;
+
+  min-height: 150px;
+  max-height: 300px;
+
+  gap: 10px;
+
+  overflow: hidden;
+}
+
+.layers-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding-bottom: 8px;
+
+  border-bottom: 3px solid var(--black);
+
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+#layer-count {
+  padding: 3px 7px;
+
+  background: var(--yellow);
+
+  border: 2px solid var(--black);
+  border-radius: 6px;
+
+  font-size: 10px;
+}
+
+.layers-list {
+  display: flex;
+  flex-direction: column;
+
+  gap: 7px;
+
+  overflow-y: auto;
+
+  padding: 3px 5px 8px;
+}
+
+/* Individual layer */
+
+.layer-item {
+  display: flex;
+  flex-direction: column;
+
+  align-items: stretch;
+
+  gap: 7px;
+
+  padding: 8px;
+
+  background: #fff;
+
+  border: 2px solid var(--black);
+  border-radius: 7px;
+
+  box-shadow: 2px 2px 0 var(--black);
+
+  cursor: pointer;
+
+  transition: 0.15s;
+}
+
+.layer-item:hover {
+  background: #f0f5ff;
+}
+
+.layer-item.active {
+  background: var(--blue);
+
+  outline: 2px solid var(--black);
+  outline-offset: 1px;
+}
+
+.layer-item.locked {
+  opacity: 0.65;
+}
+
+.layer-name {
+  min-width: 0;
+
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+
+  font-size: 10px;
+  font-weight: bold;
+}
+
+.layer-controls {
+  display: grid;
+
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+
+  gap: 3px;
+}
+
+.layer-control {
+  width: 100%;
+  height: 23px;
+
+  padding: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: white;
+
+  border: 1px solid var(--black);
+  border-radius: 4px;
+
+  font-size: 11px;
+
+  cursor: pointer;
+}
+
+.layer-control:hover {
+  background: var(--yellow);
+}
+
+.layer-control:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.layer-empty {
+  padding: 15px 5px;
+
+  color: var(--gray);
+
+  font-size: 11px;
+
+  text-align: center;
+}
+
+/* =====================================
+   CROP CONTROLS
+===================================== */
+
+.crop-apply-button,
+.crop-cancel-button {
+  width: 100%;
+
+  padding: 10px;
+
+  border: 3px solid var(--black);
+
+  border-radius: 7px;
+
+  font-family: inherit;
+
+  font-size: 11px;
+
+  font-weight: bold;
+
+  cursor: pointer;
+
+  box-shadow: 3px 3px 0 var(--black);
+
+  transition: 0.15s;
+}
+
+.crop-apply-button {
+  background: var(--green);
+}
+
+.crop-cancel-button {
+  background: var(--pink);
+}
+
+.crop-apply-button:hover,
+.crop-cancel-button:hover {
+  transform: translate(2px, 2px);
+
+  box-shadow: 1px 1px 0 var(--black);
 }
 
 /* =====================================
@@ -371,6 +747,20 @@
 
   font-weight: bold;
 }
+/* =====================================
+   ACTIVE EDITOR TOOL
+===================================== */
+
+.editor-tool.active-tool {
+  background: var(--green) !important;
+
+  outline: 3px solid var(--black);
+  outline-offset: 2px;
+
+  transform: translateY(-2px);
+
+  box-shadow: 4px 5px 0 var(--black);
+}
 
 /* =====================================
    HISTORY
@@ -481,11 +871,7 @@
   .editor-board {
     height: 700px;
 
-    grid-template-columns: minmax(0, 1fr) 125px;
-  }
-
-  .editor-workspace {
-    padding: 25px;
+    grid-template-columns: minmax(0, 1fr) 160px;
   }
 
   .editor-sidebar {
@@ -494,6 +880,10 @@
 
   .editor-tool-grid {
     gap: 7px;
+  }
+
+  .editor-board {
+    grid-template-columns: minmax(0, 1fr) 160px;
   }
 }
 
@@ -536,13 +926,6 @@
     width: 100%;
 
     height: 500px;
-
-    padding: 20px;
-  }
-
-  .editor-canvas {
-    width: 100%;
-    height: 100%;
   }
 
   .editor-sidebar {
@@ -595,6 +978,31 @@
 
   .board-pin-top-right {
     right: 18px;
+  }
+
+  .editor-layers {
+    max-height: 250px;
+  }
+
+  .layer-name {
+    font-size: 11px;
+  }
+  .editor-properties {
+    padding: 15px 5px 5px;
+  }
+
+  .properties-content {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .properties-empty {
+    grid-column: 1 / -1;
+  }
+
+  .property-group.full-width {
+    grid-column: 1 / -1;
   }
 }
 

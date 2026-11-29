@@ -8,7 +8,9 @@
     <link rel="stylesheet" href="/main.css" />
     <link rel="stylesheet" href="/publish/style.css" />
     <script src="/main.js" type="module" defer></script>
-    <link rel="preload" as="image" href="/_pfp/no-account.png">
+    <link rel="preload" as="image" href="/_pfp/no-account.png" />
+    <script src="publish/draft-storage.js" defer></script>
+    <script src="publish/publish.js" defer></script>
   </head>
 
   <body>
@@ -30,11 +32,15 @@
 
         <div class="account-menu">
           <button class="avatar-button" aria-label="Open account menu">
-            <img href="/account" class="avatar" id="top-right-pfp" src="/_pfp/no-account.png" />
+            <img
+              href="/account"
+              class="avatar"
+              id="top-right-pfp"
+              src="/_pfp/no-account.png"
+            />
           </button>
 
           <div class="account-dropdown">
-
             <a href="/account" class="dropdown-item">
               <span>♙</span>
               Account
@@ -42,10 +48,14 @@
 
             <div class="dropdown-divider"></div>
 
-            <button type="button" class="dropdown-item logout-item" id="logout-button">
-  <span>↪</span>
-  Log out
-</button>
+            <button
+              type="button"
+              class="dropdown-item logout-item"
+              id="logout-button"
+            >
+              <span>↪</span>
+              Log out
+            </button>
           </div>
         </div>
       </div>
@@ -61,29 +71,28 @@
         </header>
 
         <div class="publish-content">
-          <!-- =====================================
-           IMAGE PREVIEW
-      ====================================== -->
+          <!-- IMAGE PREVIEW -->
 
           <div class="publish-preview">
             <div class="preview-label">YOUR PICTURE</div>
 
             <div class="preview-frame">
-              <img
-                src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1000&q=90"
-                alt="Preview of your post"
-              />
+              <img id="publish-preview-image" alt="Preview of your post" />
             </div>
           </div>
 
-          <!-- =====================================
-           POST INFORMATION
-      ====================================== -->
+          <!-- POST INFORMATION -->
 
           <div class="publish-form-wrapper">
-            <form class="publish-form" action="/publish" method="POST">
+            <form
+              class="publish-form"
+              id="publish-form"
+              action="/publish"
+              method="POST"
+              enctype="multipart/form-data"
+            >
               <div class="publish-form-group">
-                <label for="title"> Title </label>
+                <label for="title">Title</label>
 
                 <input
                   type="text"
@@ -96,7 +105,7 @@
               </div>
 
               <div class="publish-form-group">
-                <label for="description"> Description </label>
+                <label for="description">Description</label>
 
                 <textarea
                   id="description"
@@ -106,6 +115,16 @@
                   rows="7"
                 ></textarea>
               </div>
+
+              <!-- Generated image will be placed here -->
+
+              <input
+                type="file"
+                id="final-image"
+                name="image"
+                accept="image/png"
+                hidden
+              />
 
               <button type="submit" class="publish-button">
                 <span>Publish</span>
