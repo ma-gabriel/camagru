@@ -14,6 +14,7 @@ build:
 	cp app/default_pfps/* data/profile_pictures
 	chmod 777 data/database
 	chmod 777 data/profile_pictures
+	chmod 777 data/images
 	$(DOCKER_COMPOSE) -f $(DOCKER_TARGET) build
 
 .PHONY: remote

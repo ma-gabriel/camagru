@@ -1,5 +1,8 @@
 const logoutButton = document.getElementById("logout-button");
 const topRightPfpImg = document.getElementById("top-right-pfp");
+const topRightButtonAccount = document.getElementById("account-button-top-right");
+const collectionFromHeader = document.getElementById("collections-header");
+const postFromHeader = document.getElementById("post-header");
 
 import { hideNotification } from "./notification.js";
 window["hideNotification"] = hideNotification;
@@ -40,3 +43,22 @@ export function changePfp() {
 }
 
 if (sessionStorage.getItem("connected")) changePfp();
+
+topRightButtonAccount.removeAttribute("href");
+topRightButtonAccount.addEventListener("click", () => {
+  if (sessionStorage.getItem("connected")) location.href = "/account"
+  else location.href = "/login";
+})
+
+postFromHeader.removeAttribute("href");
+postFromHeader.addEventListener("click", () => {
+  if (sessionStorage.getItem("connected")) location.href = "/edit"
+  else location.href = "/login";
+})
+
+collectionFromHeader.removeAttribute("href");
+collectionFromHeader.addEventListener("click", () => {
+  if (sessionStorage.getItem("connected")) location.href = "/collections"
+  else location.href = "/login";
+})
+

@@ -21,7 +21,7 @@ $sql = '
         posts.id,
         posts.title,
         posts.description,
-        posts.image_url,
+        posts.image,
         posts.created_at,
 
         users.id AS author_id,

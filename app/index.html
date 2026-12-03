@@ -6,9 +6,10 @@
 
     <title>Discover</title>
     <link rel="stylesheet" href="/main.css" />
-    <link rel="stylesheet" href="/style.css" />
+    <link rel="stylesheet" href="/index.css" />
     <script src="/main.js" type="module" defer></script>
-    <link rel="preload" as="image" href="/_pfp/no-account.png">
+    <script src="/index.js" type="module" defer></script>
+    <link rel="preload" as="image" href="/_pfp/no-account.png" />
   </head>
 
   <body>
@@ -21,8 +22,8 @@
 
       <nav class="nav">
         <a href="/">Explore</a>
-        <a href="#">Collections</a>
-        <a href="/post">Post</a>
+        <a href="#" id="collections-header">Collections</a>
+        <a href="/edit" id="post-header">Post</a>
       </nav>
 
       <div class="header-actions">
@@ -30,12 +31,15 @@
 
         <div class="account-menu">
           <button class="avatar-button" aria-label="Open account menu">
-            <img href="/account" class="avatar" id="top-right-pfp" src="/_pfp/no-account.png" />
+            <img
+              class="avatar"
+              id="top-right-pfp"
+              src="/_pfp/no-account.png"
+            />
           </button>
 
           <div class="account-dropdown">
-
-            <a href="/account" class="dropdown-item">
+            <a href="/account" class="dropdown-item" id="account-button-top-right">
               <span>♙</span>
               Account
             </a>
@@ -54,224 +58,27 @@
         </div>
       </div>
     </header>
+    <main>
+      <!-- Hero / Search -->
+      <section class="hero">
+        <h1>World wide art pieces</h1>
 
-    <!-- Hero / Search -->
-    <section class="hero">
-      <h1>World wide art pieces</h1>
+        <p>You can browse and even share your own picture in the editor</p>
 
-      <p>You can browse and even share your own picture in the editor</p>
-
-      <div class="search">
-        <span>⌕</span>
-        <input
-          type="text"
-          placeholder="Searching is gonna be working someday..."
-        />
-      </div>
-    </section>
-
-    <!-- Categories -->
-    <!-- 
-    <div class="categories">
-        <button class="category active">All</button>
-        <button class="category">Photography</button>
-        <button class="category">Design</button>
-        <button class="category">Fashion</button>
-        <button class="category">Architecture</button>
-        <button class="category">Travel</button>
-        <button class="category">Lifestyle</button>
-    </div>
-    -->
-
-    <!-- Masonry Grid -->
-    <main class="grid">
-      <!-- Card -->
-      <article class="card">
-        <div class="image-wrapper">
-          <img
-            src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=900&q=80"
-            alt="Minimal interior"
+        <div class="search">
+          <span>⌕</span>
+          <input
+            type="text"
+            placeholder="Searching is gonna be working someday..."
           />
-
-          <button class="save-button">Like</button>
         </div>
-
-        <div class="card-content">
-          <h2>Quiet spaces</h2>
-          <p>Minimal architecture and calm interiors.</p>
-
-          <div class="card-footer">
-            <span>Jean</span>
-            <span>♡ 1</span>
-          </div>
-        </div>
-      </article>
-
-      <article class="card">
-        <div class="image-wrapper">
-          <img
-            src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=900&q=80"
-            alt="Fashion outfit"
-          />
-
-          <button class="save-button">Like</button>
-        </div>
-
-        <div class="card-content">
-          <h2>Street style</h2>
-          <p>Simple outfits with strong silhouettes.</p>
-
-          <div class="card-footer">
-            <span>Jerome</span>
-            <span>♡ 2</span>
-          </div>
-        </div>
-      </article>
-
-      <script>
-        function openPost() {
-          document.getElementById("post-modal").classList.add("open");
-        }
-
-        function closePost(event) {
-          if (
-            !event ||
-            event.target === document.getElementById("post-modal")
-          ) {
-            document.getElementById("post-modal").classList.remove("open");
-          }
-        }
-      </script>
-      <article class="card" onclick="openPost()">
-        <div class="image-wrapper">
-          <img
-            src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=80"
-            alt="Mountain landscape"
-          />
-
-          <button class="save-button" onclick="event.stopPropagation()">
-            Like
-          </button>
-        </div>
-
-        <div class="card-content">
-          <h2>Into the wild</h2>
-          <p>Places that make you want to disappear for a while.</p>
-
-          <div class="card-footer">
-            <span>Bob</span>
-            <span>♡ 3</span>
-          </div>
-        </div>
-      </article>
-      <article class="card">
-        <div class="image-wrapper">
-          <img
-            src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=900&q=80"
-            alt="Retro computer"
-          />
-
-          <button class="save-button">Like</button>
-        </div>
-
-        <div class="card-content">
-          <h2>Retro tech</h2>
-          <p>Old technology with timeless design.</p>
-
-          <div class="card-footer">
-            <span>Design</span>
-            <span>♡ 4</span>
-          </div>
-        </div>
-      </article>
-
-      <article class="card">
-        <div class="image-wrapper">
-          <img
-            src="https://images.unsplash.com/photo-1518005020951-eccb494ad742?auto=format&fit=crop&w=900&q=80"
-            alt="Modern building"
-          />
-
-          <button class="save-button">Like</button>
-        </div>
-
-        <div class="card-content">
-          <h2>Concrete geometry</h2>
-          <p>Shapes, shadows and modern architecture.</p>
-
-          <div class="card-footer">
-            <span>Architecture</span>
-            <span>♡ 5</span>
-          </div>
-        </div>
-      </article>
-
-      <article class="card">
-        <div class="image-wrapper">
-          <img
-            src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=900&q=80"
-            alt="Forest"
-          />
-
-          <button class="save-button">Like</button>
-        </div>
-
-        <div class="card-content">
-          <h2>Forest mornings</h2>
-          <p>Green, quiet and far away from everything.</p>
-
-          <div class="card-footer">
-            <span>Lifestyle</span>
-            <span>♡ 6</span>
-          </div>
-        </div>
-      </article>
-
-      <article class="card">
-        <div class="image-wrapper">
-          <img
-            src="https://images.unsplash.com/photo-1484101403633-562f891dc89a?auto=format&fit=crop&w=900&q=80"
-            alt="Modern room"
-          />
-
-          <button class="save-button">Like</button>
-        </div>
-
-        <div class="card-content">
-          <h2>Warm minimalism</h2>
-          <p>Soft colors, natural materials and simple forms.</p>
-
-          <div class="card-footer">
-            <span>Design</span>
-            <span>♡ 102</span>
-          </div>
-        </div>
-      </article>
-
-      <article class="card">
-        <div class="image-wrapper">
-          <img
-            src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=900&q=80"
-            alt="Mountain lake"
-          />
-
-          <button class="save-button">Like</button>
-        </div>
-
-        <div class="card-content">
-          <h2>Somewhere north</h2>
-          <p>Cold air, mountains and endless horizons.</p>
-
-          <div class="card-footer">
-            <span>Travel</span>
-            <span>♡ 278</span>
-          </div>
-        </div>
-      </article>
+      </section>
+      <div id="posts-container" class="grid"></div>
+      <div id="posts-loader">Loading posts...</div>
     </main>
 
     <!-- Floating Add Button -->
-    <button class="add-button" onclick="location.href = 'edit'">+</button>
+    <button class="add-button" onclick="location.href = '/edit'">+</button>
     <!-- Footer -->
     <footer class="footer">
       <div class="footer-left">
@@ -286,37 +93,34 @@
       </nav>
     </footer>
     <!-- Post viewer -->
-    <div class="post-modal" id="post-modal" onclick="closePost(event)">
-      <div class="post-viewer">
+    <div class="post-modal" id="post-modal" onclick="closePost()">
+      <div class="post-viewer" onclick="event.stopPropagation()">
         <button class="post-close" onclick="closePost()">×</button>
 
         <div class="post-image">
-          <img
-            src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1400&q=90"
-            alt="Mountain landscape"
-          />
+          <img id="viewer-image" src="" alt="" />
         </div>
 
         <div class="post-details">
           <div class="post-author">
-            <div class="post-avatar">B</div>
+            <div class="post-avatar" id="viewer-avatar">?</div>
 
             <div>
-              <strong>Bob</strong>
-              <span>September 24, 2026</span>
+              <strong id="viewer-username"></strong>
+              <span id="viewer-date"></span>
             </div>
           </div>
 
           <div class="post-description">
-            <h2>Into the wild</h2>
+            <h2 id="viewer-title"></h2>
 
-            <p>Places that make you want to disappear for a while.</p>
+            <p id="viewer-description"></p>
           </div>
 
           <div class="post-actions">
-            <button class="post-like">
+            <button class="post-like" id="viewer-like">
               ♡
-              <span>3</span>
+              <span id="viewer-likes">0</span>
             </button>
           </div>
         </div>
