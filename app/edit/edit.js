@@ -28,18 +28,6 @@ const workspace = document.getElementById("editor-workspace");
 const stage = document.getElementById("editor-stage");
 
 // ==========================================
-// DATABASE
-// ==========================================
-
-const dbPromise = new Promise((resolve, reject) => {
-  const request = indexedDB.open("ImageEditorDB", 3);
-
-  request.onsuccess = () => resolve(request.result);
-
-  request.onerror = () => reject(request.error);
-});
-
-// ==========================================
 // FILTER PRESETS
 // ==========================================
 
@@ -172,17 +160,10 @@ async function restoreEditorDraft() {
 
 async function loadOriginalImage() {
   try {
-    const db = await dbPromise;
-
-    const imageData = await new Promise((resolve, reject) => {
-      const transaction = db.transaction("drafts", "readonly");
-      const request = transaction.objectStore("drafts").get("current-image");
-      request.onsuccess = () => resolve(request.result);
-      request.onerror = () => reject(request.error);
-    });
+    const imageData = await getDraftImage();
 
     if (!imageData) {
-      window.location.replace("new");
+      window.location.replace("/new");
       return;
     }
 
@@ -254,7 +235,6 @@ async function loadOriginalImage() {
     renderLayers();
     saveHistory();
   } catch (error) {
-    alert(error);
     console.error("Image loading failed:", error);
     window.location.replace("new");
   }
@@ -1360,7 +1340,7 @@ document.getElementById("redo-button").addEventListener("click", async () => {
 async function initializeEditor() {
   const restored = await restoreEditorDraft();
   if (!restored) {
-    loadOriginalImage();
+    await loadOriginalImage();
   }
   renderCanvas();
   renderLayers();
@@ -2738,30 +2718,6 @@ async function saveEditorDraft(state) {
     transaction.onerror = () => {
       db.close();
       reject(transaction.error);
-    };
-  });
-}
-
-// ==========================================
-// LOAD EDITOR SESSION
-// ==========================================
-
-async function getEditorDraft() {
-  const db = await openDraftDB();
-
-  return new Promise((resolve, reject) => {
-    const transaction = db.transaction(STORE_NAME, "readonly");
-
-    const request = transaction.objectStore(STORE_NAME).get("editor-session");
-
-    request.onsuccess = () => {
-      db.close();
-      resolve(request.result);
-    };
-
-    request.onerror = () => {
-      db.close();
-      reject(request.error);
     };
   });
 }

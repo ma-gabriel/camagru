@@ -80,15 +80,8 @@ publishForm.addEventListener("submit", async (e) => {
 
     if (data.success) {
       alert("Your creation has been published!");
-
-      // Remove temporary drafts.
-      await deleteDraftImage();
-
-      // Remove the saved editor session too.
-      await deleteEditorDraft();
-
-      // Navigate wherever your backend tells us.
-      window.location.assign(data.redirect || "/posts");
+      await clearAllDrafts();
+      window.location.assign("/collections");
     } else {
       alert(data.error || "Could not publish your creation.");
     }

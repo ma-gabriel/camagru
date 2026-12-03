@@ -102,7 +102,7 @@ async function saveImage(imageData) {
   return new Promise((resolve, reject) => {
     const transaction = db.transaction("drafts", "readwrite");
 
-    transaction.objectStore("drafts").put(imageData, "current-image");
+    transaction.objectStore("drafts").put(imageData, "current");
 
     transaction.oncomplete = () => {
       db.close();
@@ -127,7 +127,7 @@ async function clearStoredImage() {
   return new Promise((resolve, reject) => {
     const transaction = db.transaction("drafts", "readwrite");
 
-    transaction.objectStore("drafts").delete("current-image");
+    transaction.objectStore("drafts").delete("current");
 
     transaction.oncomplete = () => {
       db.close();
