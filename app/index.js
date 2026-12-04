@@ -72,7 +72,11 @@ document.addEventListener("DOMContentLoaded", () => {
     author.textContent = post.username;
 
     const likes = document.createElement("span");
-    likes.textContent = `♡ ${post.likes}`;
+    const isLiked = Number(post.liked_by_me) === 1;
+    likes.textContent = `${isLiked ? "♥" : "♡"} ${post.likes}`;
+    if (isLiked) {
+      likes.classList.add("liked");
+    }
 
     footer.appendChild(author);
     footer.appendChild(likes);

@@ -389,6 +389,31 @@
   transform: rotate(-3deg) scale(1.05);
 }
 
+.card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 12px;
+    margin-top: 12px;
+    border-top: 1px solid #eee;
+}
+
+.card-footer span:first-child {
+    color: #777;
+    font-size: 0.9rem;
+}
+
+.card-footer span:last-child {
+    font-size: 0.95rem;
+    color: #888;
+    font-weight: 500;
+}
+
+/* Liked state */
+.card-footer span:last-child.liked {
+    color: #e74c3c;
+}
+
 /* =====================================
    CARD CONTENT
 ===================================== */
@@ -686,7 +711,7 @@
   border: 1px solid #eeeeee;
   border-radius: 6px;
 
-  background: #ffffff;
+  background: #fff0f0;
 
   color: #555555;
 

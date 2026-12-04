@@ -133,12 +133,22 @@ async function restoreEditorDraft() {
 
   for (const object of snapshot.objects) {
     const restoredObject = { ...object };
+
     if (object.type === "image") {
       if (!(object.imageBlob instanceof Blob)) {
         throw new Error("Image data is missing.");
       }
 
-      restoredObject.source = await createImageBitmap(object.imageBlob);
+      // Re-create the Blob instead of retaining the
+      // Blob instance retrieved from IndexedDB.
+
+      const buffer = await object.imageBlob.arrayBuffer();
+
+      restoredObject.imageBlob = new Blob([buffer], {
+        type: object.imageBlob.type,
+      });
+
+      restoredObject.source = await createImageBitmap(restoredObject.imageBlob);
     }
 
     restoredObjects.push(restoredObject);
@@ -151,8 +161,10 @@ async function restoreEditorDraft() {
     null;
 
   Object.assign(documentArea, snapshot.documentArea);
+
   canvas.width = WORKSPACE_WIDTH;
   canvas.height = WORKSPACE_HEIGHT;
+
   editor.ready = true;
 
   return true;
@@ -1182,35 +1194,23 @@ canvas.addEventListener("pointercancel", () => {
 // ==========================================
 
 const MAX_HISTORY = 50;
-
 function createSnapshot() {
   return {
     objects: editor.objects.map((object) => ({
-      // Keep the actual object reference.
-      // This preserves its decoded image source.
-      reference: object,
-      id: object.id,
-      name: object.name,
-      type: object.type,
-      imageBlob: object.imageBlob,
-      x: object.x,
-      y: object.y,
-      width: object.width,
-      height: object.height,
-      rotation: object.rotation,
-      opacity: object.opacity,
-      visible: object.visible,
-      locked: object.locked,
+      ...object,
     })),
+
     documentArea: {
       x: documentArea.x,
       y: documentArea.y,
       width: documentArea.width,
       height: documentArea.height,
     },
+
     selectedId: editor.selectedObject?.id ?? null,
   };
 }
+
 // ==========================================
 // CREATE EDITOR SNAPSHOT
 // ==========================================
@@ -1249,17 +1249,31 @@ async function createEditorSnapshot() {
     savedAt: Date.now(),
   };
 }
-
-async function persistEditor() {
-  try {
-    const snapshot = await createEditorSnapshot();
-
-    await saveEditorDraft(snapshot);
-  } catch (error) {
-    console.error("Could not save editor:", error);
-  }
-}
 let saveTimer;
+let saveQueue = Promise.resolve();
+async function persistEditor() {
+  saveQueue = saveQueue
+    .catch((error) => {
+      console.error("Previous editor save failed:", error);
+    })
+    .then(async () => {
+      const snapshot = await createEditorSnapshot();
+
+      await saveEditorDraft(snapshot);
+    });
+
+  return saveQueue;
+}
+
+function scheduleEditorSave() {
+  clearTimeout(saveTimer);
+
+  saveTimer = setTimeout(() => {
+    persistEditor().catch((error) => {
+      console.error("Could not save editor:", error);
+    });
+  }, 500);
+}
 
 function scheduleEditorSave() {
   clearTimeout(saveTimer);
@@ -1325,12 +1339,10 @@ function updateHistoryButtons() {
 }
 
 document.getElementById("undo-button").addEventListener("click", async () => {
-  Object.assign(documentArea, snapshot.documentArea);
   await restoreHistory(editor.historyIndex - 1);
 });
 
 document.getElementById("redo-button").addEventListener("click", async () => {
-  Object.assign(documentArea, snapshot.documentArea);
   await restoreHistory(editor.historyIndex + 1);
 });
 
@@ -2706,9 +2718,18 @@ async function saveEditorDraft(state) {
   const db = await openDraftDB();
 
   return new Promise((resolve, reject) => {
-    const transaction = db.transaction(STORE_NAME, "readwrite");
+    const transaction = db.transaction(
+      STORE_NAME,
+      "readwrite"
+    );
 
-    transaction.objectStore(STORE_NAME).put(state, "editor-session");
+    const store = transaction.objectStore(STORE_NAME);
+
+    const request = store.put(state, "editor-session");
+
+    request.onerror = () => {
+      console.error("IndexedDB request failed:", request.error);
+    };
 
     transaction.oncomplete = () => {
       db.close();
@@ -2716,8 +2737,19 @@ async function saveEditorDraft(state) {
     };
 
     transaction.onerror = () => {
+      console.error("IndexedDB transaction error:", transaction.error);
+    };
+
+    transaction.onabort = () => {
+      console.error("IndexedDB transaction aborted:", {
+        name: transaction.error?.name,
+        message: transaction.error?.message,
+        code: transaction.error?.code,
+      });
+
       db.close();
-      reject(transaction.error);
+
+      reject(transaction.error || new Error("Transaction aborted"));
     };
   });
 }

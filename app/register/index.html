@@ -10,7 +10,7 @@
     <link rel="stylesheet" href="/notification.css" />
     <script src="/register/register.js" type="module" defer></script>
     <script src="/main.js" type="module" defer></script>
-    <link rel="preload" as="image" href="/_pfp/no-account.png">
+    <link rel="preload" as="image" href="/_pfp/no-account.png" />
   </head>
 
   <body>
@@ -28,16 +28,25 @@
       </nav>
 
       <div class="header-actions">
-        <button class="icon-button" aria-label="Liked posts">♡</button>
+        <button class="icon-button" aria-label="Liked posts" id="button-top-right-likes" href="/likes">♡</button>
+
 
         <div class="account-menu">
           <button class="avatar-button" aria-label="Open account menu">
-            <img href="/account" class="avatar" id="top-right-pfp" src="/_pfp/no-account.png" />
+            <img
+              href="/account"
+              class="avatar"
+              id="top-right-pfp"
+              src="/_pfp/no-account.png"
+            />
           </button>
 
           <div class="account-dropdown">
-
-            <a href="/account" class="dropdown-item" id="account-button-top-right">
+            <a
+              href="/account"
+              class="dropdown-item"
+              id="account-button-top-right"
+            >
               <span>♙</span>
               Account
             </a>
@@ -140,6 +149,9 @@
             Create account
             <span>→</span>
           </button>
+          <a href="/alternatives" class="login-help-link">
+            Having trouble registering? <span>Get help →</span>
+          </a>
         </form>
 
         <!-- Login -->

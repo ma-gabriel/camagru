@@ -3,6 +3,7 @@ const topRightPfpImg = document.getElementById("top-right-pfp");
 const topRightButtonAccount = document.getElementById("account-button-top-right");
 const collectionFromHeader = document.getElementById("collections-header");
 const postFromHeader = document.getElementById("post-header");
+const topRightButtonLikes = document.getElementById("button-top-right-likes");
 
 import { hideNotification } from "./notification.js";
 window["hideNotification"] = hideNotification;
@@ -17,6 +18,7 @@ logoutButton.addEventListener("click", () => {
     .then((data) => {
       if (data.success) {
         sessionStorage.removeItem("connected");
+        sessionStorage.removeItem("pfp");
         window.location.href = "/login";
       }
     });
@@ -62,3 +64,8 @@ collectionFromHeader.addEventListener("click", () => {
   else location.href = "/login";
 })
 
+topRightButtonLikes.removeAttribute("href");
+topRightButtonLikes.addEventListener("click", () => {
+  if (sessionStorage.getItem("connected")) location.href = "/likes"
+  else location.href = "/login";
+})
