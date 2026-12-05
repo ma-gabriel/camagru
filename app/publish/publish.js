@@ -1,6 +1,5 @@
-// ==========================================
-// PUBLISH PAGE INITIALIZATION
-// ==========================================
+
+import { showNotification } from "/notification.js";
 
 let previewURL = null;
 
@@ -79,11 +78,10 @@ publishForm.addEventListener("submit", async (e) => {
     const data = await response.json();
 
     if (data.success) {
-      alert("Your creation has been published!");
       await clearAllDrafts();
       window.location.assign("/collections");
     } else {
-      alert(data.error || "Could not publish your creation.");
+      showNotification(data.error || "Could not publish your creation.");
     }
   } catch (error) {
     console.error(error);

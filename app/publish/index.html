@@ -10,7 +10,8 @@
     <script src="/main.js" type="module" defer></script>
     <link rel="preload" as="image" href="/_pfp/no-account.png" />
     <script src="publish/draft-storage.js" defer></script>
-    <script src="publish/publish.js" defer></script>
+    <script src="publish/publish.js" type="module" defer></script>
+    <link rel="stylesheet" href="/notification.css" />
   </head>
 
   <body>
@@ -28,8 +29,14 @@
       </nav>
 
       <div class="header-actions">
-        <button class="icon-button" aria-label="Liked posts" id="button-top-right-likes" href="/likes">♡</button>
-
+        <button
+          class="icon-button"
+          aria-label="Liked posts"
+          id="button-top-right-likes"
+          href="/likes"
+        >
+          ♥
+        </button>
 
         <div class="account-menu">
           <button class="avatar-button" aria-label="Open account menu">
@@ -42,7 +49,11 @@
           </button>
 
           <div class="account-dropdown">
-            <a href="/account" class="dropdown-item" id="account-button-top-right">
+            <a
+              href="/account"
+              class="dropdown-item"
+              id="account-button-top-right"
+            >
               <span>♙</span>
               Account
             </a>
@@ -150,5 +161,20 @@
         <a href="/terms">Terms</a>
       </nav>
     </footer>
+    <!-- Notification Container -->
+    <div id="notification-container" aria-live="polite" aria-atomic="true">
+      <div id="notification" class="notification">
+        <div class="notification-icon" id="notification-icon">!</div>
+
+        <div class="notification-content">
+          <h3 id="notification-title">Oops!</h3>
+          <p id="notification-message">Something went wrong.</p>
+        </div>
+
+        <button class="notification-close" onclick="hideNotification()">
+          &times;
+        </button>
+      </div>
+    </div>
   </body>
 </html>

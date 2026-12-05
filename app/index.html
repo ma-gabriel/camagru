@@ -27,19 +27,26 @@
       </nav>
 
       <div class="header-actions">
-        <button class="icon-button" aria-label="Liked posts" id="button-top-right-likes" href="/likes">♡</button>
+        <button
+          class="icon-button"
+          aria-label="Liked posts"
+          id="button-top-right-likes"
+          href="/likes"
+        >
+          ♥
+        </button>
 
         <div class="account-menu">
           <button class="avatar-button" aria-label="Open account menu">
-            <img
-              class="avatar"
-              id="top-right-pfp"
-              src="/_pfp/no-account.png"
-            />
+            <img class="avatar" id="top-right-pfp" src="/_pfp/no-account.png" />
           </button>
 
           <div class="account-dropdown">
-            <a href="/account" class="dropdown-item" id="account-button-top-right">
+            <a
+              href="/account"
+              class="dropdown-item"
+              id="account-button-top-right"
+            >
               <span>♙</span>
               Account
             </a>
@@ -69,7 +76,7 @@
           <span>⌕</span>
           <input
             type="text"
-            placeholder="Searching is gonna be working someday..."
+            placeholder="Searching does nothing yet, soon..."
           />
         </div>
       </section>
@@ -96,33 +103,43 @@
     <div class="post-modal" id="post-modal" onclick="closePost()">
       <div class="post-viewer" onclick="event.stopPropagation()">
         <button class="post-close" onclick="closePost()">×</button>
-
         <div class="post-image">
           <img id="viewer-image" src="" alt="" />
         </div>
-
         <div class="post-details">
           <div class="post-author">
             <div class="post-avatar" id="viewer-avatar">?</div>
-
             <div>
               <strong id="viewer-username"></strong>
               <span id="viewer-date"></span>
             </div>
           </div>
-
           <div class="post-description">
             <h2 id="viewer-title"></h2>
-
             <p id="viewer-description"></p>
+            <div class="post-actions">
+              <button class="post-like" id="viewer-like">
+                ♡
+                <span id="viewer-likes">0</span>
+              </button>
+            </div>
           </div>
-
-          <div class="post-actions">
-            <button class="post-like" id="viewer-like">
-              ♡
-              <span id="viewer-likes">0</span>
-            </button>
+          <div class="post-comments">
+            <h3>Comments</h3>
+            <div class="comments-list" id="viewer-comments">
+              <p class="comments-loading">Loading comments...</p>
+            </div>
           </div>
+          <form id="comment-form" class="comment-form">
+            <textarea
+              id="comment-input"
+              placeholder="Write a comment..."
+              maxlength="1000"
+              required
+            ></textarea>
+            <button type="submit" id="comment-submit">Send</button>
+          </form>
+          <p id="comment-feedback" class="comment-feedback"></p>
         </div>
       </div>
     </div>

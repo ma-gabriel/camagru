@@ -10,6 +10,7 @@
     <script src="/main.js" type="module" defer></script>
     <script src="collections/collections.js" type="module" defer></script>
     <link rel="preload" as="image" href="/_pfp/no-account.png" />
+    <link rel="stylesheet" href="/notification.css" />
   </head>
 
   <body>
@@ -27,20 +28,26 @@
       </nav>
 
       <div class="header-actions">
-        <button class="icon-button" aria-label="Liked posts" id="button-top-right-likes" href="/likes">♡</button>
-
+        <button
+          class="icon-button"
+          aria-label="Liked posts"
+          id="button-top-right-likes"
+          href="/likes"
+        >
+          ♥
+        </button>
 
         <div class="account-menu">
           <button class="avatar-button" aria-label="Open account menu">
-            <img
-              class="avatar"
-              id="top-right-pfp"
-              src="/_pfp/no-account.png"
-            />
+            <img class="avatar" id="top-right-pfp" src="/_pfp/no-account.png" />
           </button>
 
           <div class="account-dropdown">
-            <a href="/account" class="dropdown-item" id="account-button-top-right">
+            <a
+              href="/account"
+              class="dropdown-item"
+              id="account-button-top-right"
+            >
               <span>♙</span>
               Account
             </a>
@@ -62,24 +69,12 @@
     <main>
       <!-- Hero / Search -->
       <section class="hero">
-        <h1>World wide art pieces</h1>
-
-        <p>You can browse and even share your own picture in the editor</p>
-
-        <div class="search">
-          <span>⌕</span>
-          <input
-            type="text"
-            placeholder="Searching is gonna be working someday..."
-          />
-        </div>
+        <h1>Your art</h1>
       </section>
       <div id="posts-container" class="grid"></div>
       <div id="posts-loader">Loading posts...</div>
     </main>
 
-    <!-- Floating Add Button -->
-    <button class="add-button" onclick="location.href = '/edit'">+</button>
     <!-- Footer -->
     <footer class="footer">
       <div class="footer-left">
@@ -93,6 +88,21 @@
         <a href="/terms">Terms</a>
       </nav>
     </footer>
+    <!-- Notification Container -->
+    <div id="notification-container" aria-live="polite" aria-atomic="true">
+      <div id="notification" class="notification">
+        <div class="notification-icon" id="notification-icon">!</div>
+
+        <div class="notification-content">
+          <h3 id="notification-title">Oops!</h3>
+          <p id="notification-message">Something went wrong.</p>
+        </div>
+
+        <button class="notification-close" onclick="hideNotification()">
+          &times;
+        </button>
+      </div>
+    </div>
     <!-- Post viewer -->
     <div class="post-modal" id="post-modal" onclick="closePost()">
       <div class="post-viewer" onclick="event.stopPropagation()">
@@ -114,16 +124,30 @@
 
           <div class="post-description">
             <h2 id="viewer-title"></h2>
-
             <p id="viewer-description"></p>
+            <div class="post-actions">
+              <button class="post-like" id="viewer-like">
+                ♡
+                <span id="viewer-likes">0</span>
+              </button>
+            </div>
           </div>
-
-          <div class="post-actions">
-            <button class="post-like" id="viewer-like">
-              ♡
-              <span id="viewer-likes">0</span>
-            </button>
+          <div class="post-comments">
+            <h3>Comments</h3>
+            <div class="comments-list" id="viewer-comments">
+              <p class="comments-loading">Loading comments...</p>
+            </div>
           </div>
+          <form id="comment-form" class="comment-form">
+            <textarea
+              id="comment-input"
+              placeholder="Write a comment..."
+              maxlength="1000"
+              required
+            ></textarea>
+            <button type="submit" id="comment-submit">Send</button>
+          </form>
+          <p id="comment-feedback" class="comment-feedback"></p>
         </div>
       </div>
     </div>

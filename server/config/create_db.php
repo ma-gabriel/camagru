@@ -20,7 +20,8 @@ try {
         verification_expires_at DATETIME,
         verification_last_sent_at DATETIME,
         profile_picture TEXT DEFAULT 'default.png',
-        created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+        created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+        email_comment_notifications INTEGER NOT NULL DEFAULT 1
     );
 
     CREATE TABLE IF NOT EXISTS email_change_requests (
@@ -84,9 +85,22 @@ try {
     CREATE INDEX IF NOT EXISTS idx_post_likes_post_id
     ON post_likes(post_id);
 
-";
+    CREATE TABLE IF NOT EXISTS post_comments (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        post_id INTEGER NOT NULL,
+        user_id INTEGER NOT NULL,
+        content TEXT NOT NULL CHECK(length(trim(content)) > 0),
+        created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
 
+        FOREIGN KEY (post_id) REFERENCES posts(id) ON DELETE CASCADE,
+        FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+    );
+
+    CREATE INDEX IF NOT EXISTS idx_post_comments_pagination
+    ON post_comments(post_id, created_at, id);
+";
     $db->exec($sql);
+    $db->exec('PRAGMA foreign_keys = ON');
 } catch (PDOException $e) {
     die("Database connection failed: " . $e->getMessage());
 }
@@ -103,4 +117,3 @@ $db->exec(
     'DELETE FROM password_resets
      WHERE expires_at <= CURRENT_TIMESTAMP'
 ); // improvised clean up because didn't want to use crontab :D
-

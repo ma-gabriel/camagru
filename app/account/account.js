@@ -5,6 +5,9 @@ const emailForm = document.getElementById("email-change-form");
 const deleteButton = document.getElementById("delete-button");
 const changePictureButton = document.getElementById("change-picture-button");
 const pictureInput = document.getElementById("profile-picture-input");
+const commentNotifications = document.getElementById(
+  "comment-notifications"
+);
 
 import { showNotification } from "/notification.js";
 import { changePfp } from "/main.js";
@@ -17,6 +20,7 @@ fetch("/_backend/account")
       sessionStorage.setItem("pfp", res.data.pfp);
       sessionStorage.setItem("connected", "true");
 
+      commentNotifications.toggleAttribute("checked", res.data.mail_comments);
       usernameElement.textContent = res.data.username;
       pfpElement.src = "/_pfp/" + encodeURIComponent(res.data.pfp);
     } else {
@@ -193,3 +197,38 @@ deleteButton.addEventListener("click", () => {
       console.error(err.message);
     });
 });
+
+commentNotifications.addEventListener("change", async () => {
+  const previousValue = !commentNotifications.checked;
+
+  commentNotifications.disabled = true;
+
+  try {
+    const response = await fetch("/_backend/update_comment_notifications", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/x-www-form-urlencoded",
+      },
+      body: new URLSearchParams({
+        enabled: commentNotifications.checked ? 1 : 0,
+      }),
+    });
+
+    const data = await response.json();
+
+    if (!response.ok || !data.success) {
+      throw new Error(data.error || "Could not update preference");
+    }
+
+  } catch (error) {
+    console.error(error);
+
+    commentNotifications.checked = previousValue;
+
+    showNotification(error);
+
+  } finally {
+    commentNotifications.disabled = false;
+  }
+});
+

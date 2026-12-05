@@ -34,25 +34,50 @@ document.addEventListener("DOMContentLoaded", () => {
 
     imageWrapper.appendChild(img);
 
-    // Like button
-    const saveButton = document.createElement("button");
-    saveButton.classList.add("save-button");
-    saveButton.type = "button";
-    saveButton.textContent = "Like";
+    // Delete button
+    const deleteButton = document.createElement("button");
+    deleteButton.classList.add("delete-button");
+    deleteButton.type = "button";
+    deleteButton.textContent = "Delete";
 
-    if (Number(post.liked_by_me) === 1) {
-      saveButton.classList.add("liked");
-      saveButton.textContent = "Liked";
-    }
-
-    // Prevent opening the post when clicking Like
-    saveButton.addEventListener("click", (event) => {
+    deleteButton.addEventListener("click", async (event) => {
       event.stopPropagation();
 
-      // Like functionality will be implemented later.
+      // Native confirmation popup
+      const confirmed = confirm("Are you sure you want to delete this post?");
+
+      if (!confirmed) return;
+
+      deleteButton.disabled = true;
+
+      try {
+        const response = await fetch("/_backend/delete_post", {
+          method: "DELETE",
+          headers: {
+            "Content-Type": "application/x-www-form-urlencoded",
+          },
+          body: new URLSearchParams({
+            post_id: post.id,
+          }),
+        });
+
+        const data = await response.json();
+        if (!response.ok || !data.success) {
+          throw new Error(data.error || "Could not delete post");
+        }
+
+        // Remove post from grid
+        article.remove();
+      } catch (error) {
+        console.error("Delete error:", error);
+
+        showNotification(error);
+
+        deleteButton.disabled = false;
+      }
     });
 
-    imageWrapper.appendChild(saveButton);
+    imageWrapper.appendChild(deleteButton);
 
     // Card content
     const content = document.createElement("div");
@@ -72,12 +97,15 @@ document.addEventListener("DOMContentLoaded", () => {
     author.textContent = post.username;
 
     const likes = document.createElement("span");
-    const isLiked = Number(post.liked_by_me) === 1;
-    likes.textContent = `${isLiked ? "♥" : "♡"} ${post.likes}`;
-    if (isLiked) {
+    likes.textContent = `${post.liked_by_me ? "♥" : "♡"} ${post.likes}`;
+    if (post.liked_by_me) {
       likes.classList.add("liked");
     }
-    likes.textContent = `♡ ${post.likes}`;
+
+    post.UI = {
+      // saveButton,
+      likes,
+    };
 
     footer.appendChild(author);
     footer.appendChild(likes);
@@ -128,8 +156,6 @@ document.addEventListener("DOMContentLoaded", () => {
       const data = await response.json();
 
       if (!data.success) {
-        if (data.error === "no valid session" || data.error === "account not found in db")
-          location.href = "/login";
         throw new Error("Server returned an unsuccessful response.");
       }
 
@@ -192,9 +218,94 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // Initial fetch
   fetchPosts();
+  document
+    .getElementById("comment-form")
+    .addEventListener("submit", async (event) => {
+      event.preventDefault();
+
+      const input = document.getElementById("comment-input");
+      const button = document.getElementById("comment-submit");
+      const feedback = document.getElementById("comment-feedback");
+
+      const content = input.value.trim();
+
+      if (!content || !currentCommentPostId) return;
+
+      const postId = currentCommentPostId;
+
+      button.disabled = true;
+      feedback.textContent = "";
+
+      try {
+        const response = await fetch("/_backend/create_comment", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/x-www-form-urlencoded",
+          },
+          body: new URLSearchParams({
+            post_id: postId,
+            content: content,
+          }),
+        });
+
+        const data = await response.json();
+
+        if (!response.ok || !data.success) {
+          throw new Error(data.error || "Could not publish comment");
+        }
+
+        input.value = "";
+
+        // Only append if we're still viewing the same post
+        if (String(currentCommentPostId) === String(postId)) {
+          const commentsContainer = document.getElementById("viewer-comments");
+
+          // Remove "No comments yet" if present
+          commentsContainer.replaceChildren(
+            ...Array.from(commentsContainer.children).filter(
+              (child) => !child.classList.contains("comments-empty"),
+            ),
+          );
+
+          commentsContainer.appendChild(createComment(data.comment));
+        }
+      } catch (error) {
+        console.error("Comment error:", error);
+        feedback.textContent = "Couldn't publish your comment.";
+      } finally {
+        button.disabled = false;
+      }
+    });
 });
 
+const commentForm = document.getElementById("comment-form");
+const commentInput = document.getElementById("comment-input");
+const commentSubmit = document.getElementById("comment-submit");
+const commentFeedback = document.getElementById("comment-feedback");
+
+let currentPostId = null;
+let lastPost = null;
+document
+  .getElementById("viewer-like")
+  .addEventListener("click", async (event) => {
+    event.stopPropagation();
+    const initialStatus = lastPost.liked_by_me ? "♥ " : "♡ ";
+    const initialLikes = lastPost.likes;
+    document.getElementById("viewer-likes").textContent =
+      lastPost.likes + (lastPost.liked_by_me ? -1 : 1);
+    document.getElementById("viewer-like").firstChild.textContent =
+      lastPost.liked_by_me ? "♡ " : "♥ ";
+    if ((await likePost(lastPost)) === false) {
+      document.getElementById("viewer-likes").textContent = initialLikes;
+      document.getElementById("viewer-like").firstChild.textContent =
+        initialStatus;
+    }
+  });
 function openPost(post) {
+  lastPost = post;
+  currentCommentPostId = post.id;
+  loadComments(post.id);
+
   const modal = document.getElementById("post-modal");
 
   // Image
@@ -239,15 +350,11 @@ function openPost(post) {
   document.getElementById("viewer-title").textContent = post.title;
 
   document.getElementById("viewer-description").textContent = post.description;
-
-  // Likes
-  const likeButton = document.getElementById("viewer-like");
-
   document.getElementById("viewer-likes").textContent = post.likes;
-
-  likeButton.classList.toggle("liked", Number(post.liked_by_me) === 1);
-
-  likeButton.firstChild.textContent =
+  document
+    .getElementById("viewer-like")
+    .classList.toggle("liked", Number(post.liked_by_me) === 1);
+  document.getElementById("viewer-like").firstChild.textContent =
     Number(post.liked_by_me) === 1 ? "♥ " : "♡ ";
 
   // Show modal
@@ -260,3 +367,163 @@ function closePost() {
 }
 
 window["closePost"] = closePost;
+async function likePost(post) {
+  // if (post.UI.saveButton.disabled) return false;
+  let res = true;
+  const previousLiked = post.liked_by_me;
+  const previousLikes = post.likes;
+  post.liked_by_me = !post.liked_by_me;
+  post.likes += post.liked_by_me ? 1 : -1;
+  // post.UI.saveButton.classList.toggle("liked", post.liked_by_me);
+  // post.UI.saveButton.textContent = post.liked_by_me ? "Liked" : "Like";
+  post.UI.likes.textContent = `${post.liked_by_me ? "♥" : "♡"} ${post.likes}`;
+  post.UI.likes.classList.toggle("liked", post.liked_by_me);
+  // post.UI.saveButton.disabled = true;
+  try {
+    const response = await fetch(
+      post.liked_by_me ? "/_backend/like_post" : "/_backend/unlike_post",
+      {
+        method: post.liked_by_me ? "POST" : "DELETE",
+        headers: {
+          "Content-Type": "application/x-www-form-urlencoded",
+        },
+        body: new URLSearchParams({
+          post_id: post.id,
+        }),
+      },
+    );
+    const data = await response.json();
+    if (!response.ok || !data.success) {
+      throw new Error(data.error || "Could not update like");
+    }
+    post.likes = Number(data.likes);
+    post.UI.likes.textContent = `${post.liked_by_me ? "♥" : "♡"} ${post.likes}`;
+  } catch (error) {
+    console.error("Like error:", error);
+    post.liked_by_me = previousLiked;
+    post.likes = previousLikes;
+    // post.UI.saveButton.classList.toggle("liked", post.liked_by_me);
+    // post.UI.saveButton.textContent = post.liked_by_me ? "Liked" : "Like";
+    post.UI.likes.textContent = `${post.liked_by_me ? "♥" : "♡"} ${post.likes}`;
+    // post.UI.likes.classList.toggle("liked", post.liked_by_me);
+    res = false;
+  } finally {
+    // post.UI.saveButton.disabled = false;
+  }
+  return res;
+}
+
+let currentCommentPostId = null;
+
+function createComment(comment) {
+  const article = document.createElement("div");
+  article.classList.add("comment");
+
+  // Avatar
+  const avatar = document.createElement("div");
+  avatar.classList.add("comment-avatar");
+
+  if (comment.profile_picture) {
+    const img = document.createElement("img");
+
+    img.src = "/_pfp/" + comment.profile_picture;
+    img.alt = comment.username;
+
+    avatar.appendChild(img);
+  } else {
+    avatar.textContent = comment.username.charAt(0).toUpperCase();
+  }
+
+  // Body
+  const body = document.createElement("div");
+  body.classList.add("comment-body");
+
+  // Header
+  const header = document.createElement("div");
+  header.classList.add("comment-header");
+
+  const username = document.createElement("strong");
+  username.textContent = comment.username;
+
+  const date = document.createElement("span");
+
+  const commentDate = new Date(comment.created_at.replace(" ", "T") + "Z");
+
+  date.textContent = commentDate.toLocaleDateString(undefined, {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+  });
+
+  header.appendChild(username);
+  header.appendChild(date);
+
+  // Text
+  const text = document.createElement("p");
+  text.textContent = comment.content;
+
+  body.appendChild(header);
+  body.appendChild(text);
+
+  article.appendChild(avatar);
+  article.appendChild(body);
+
+  return article;
+}
+
+let commentRequestId = 0;
+
+async function loadComments(postId) {
+  const commentsContainer = document.getElementById("viewer-comments");
+
+  const requestId = ++commentRequestId;
+
+  commentsContainer.replaceChildren();
+
+  const loading = document.createElement("p");
+  loading.classList.add("comments-loading");
+  loading.textContent = "Loading comments...";
+
+  commentsContainer.appendChild(loading);
+
+  try {
+    const response = await fetch(
+      `/_backend/comments?post_id=${encodeURIComponent(postId)}`,
+    );
+
+    const data = await response.json();
+
+    if (!response.ok || !data.success) {
+      throw new Error(data.error || "Could not load comments");
+    }
+
+    // Ignore outdated requests
+    if (requestId !== commentRequestId) return;
+
+    commentsContainer.replaceChildren();
+
+    if (data.comments.length === 0) {
+      const empty = document.createElement("p");
+      empty.classList.add("comments-empty");
+      empty.textContent = "No comments yet. Be the first!";
+
+      commentsContainer.appendChild(empty);
+      return;
+    }
+
+    data.comments.forEach((comment) => {
+      commentsContainer.appendChild(createComment(comment));
+    });
+  } catch (error) {
+    if (requestId !== commentRequestId) return;
+
+    console.error("Comment loading error:", error);
+
+    commentsContainer.replaceChildren();
+
+    const message = document.createElement("p");
+    message.textContent = "Couldn't load comments.";
+
+    commentsContainer.appendChild(message);
+  }
+}

@@ -90,7 +90,7 @@ const editor = {
   },
   hoveredHandle: null,
   history: [],
-  historyIndex: -1,
+  historyIndex: 0,
   ready: false,
   toolMode: "select",
   cropMode: false,
@@ -207,6 +207,8 @@ async function loadOriginalImage() {
 
     const imageWidth = bitmap.width * scale;
     const imageHeight = bitmap.height * scale;
+    documentArea.width = imageWidth;
+    documentArea.height = imageHeight;
 
     const imageObject = {
       id: crypto.randomUUID(),
@@ -232,6 +234,7 @@ async function loadOriginalImage() {
       visible: true,
       locked: false,
     };
+
 
     editor.objects.push(imageObject);
 
@@ -1356,6 +1359,7 @@ async function initializeEditor() {
   }
   renderCanvas();
   renderLayers();
+  updateCanvasDisplay();
   renderProperties();
 }
 

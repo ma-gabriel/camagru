@@ -27,7 +27,8 @@ if ($user) {
     'success' => true,
     'data' => [
       'username' => $user['username'],
-      'pfp' => $user['profile_picture']
+      'pfp' => $user['profile_picture'],
+      'mail_comments' => $user['email_comment_notifications']
     ]
   ]);
 } else {

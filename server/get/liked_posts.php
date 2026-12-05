@@ -67,9 +67,14 @@ $sql = '
 
     JOIN users ON users.id = posts.user_id
 
-    JOIN post_likes ON post_likes.post_id = posts.id
+    LEFT JOIN post_likes ON post_likes.post_id = posts.id
 
-    WHERE post_likes.user_id = :user_id
+    WHERE EXISTS (
+        SELECT 1
+        FROM post_likes my_likes
+        WHERE my_likes.post_id = posts.id
+        AND my_likes.user_id = :user_id
+    )
 ';
 
 // STEP 5: Pagination condition

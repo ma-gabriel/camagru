@@ -20,10 +20,10 @@
   transform: rotate(-1deg);
 }
 
-.hero h1::after {
-  content: " ★";
+.hero h1::before {
+  content: "★ ";
 
-  color: var(--pink);
+  color: var(--blue);
 
   -webkit-text-stroke: 2px var(--black);
 }
@@ -390,28 +390,28 @@
 }
 
 .card-footer {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding-top: 12px;
-    margin-top: 12px;
-    border-top: 1px solid #eee;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 12px;
+  margin-top: 12px;
+  border-top: 1px solid #eee;
 }
 
 .card-footer span:first-child {
-    color: #777;
-    font-size: 0.9rem;
+  color: #777;
+  font-size: 0.9rem;
 }
 
 .card-footer span:last-child {
-    font-size: 0.95rem;
-    color: #888;
-    font-weight: 500;
+  font-size: 0.95rem;
+  color: #888;
+  font-weight: 500;
 }
 
 /* Liked state */
 .card-footer span:last-child.liked {
-    color: #e74c3c;
+  color: #e74c3c;
 }
 
 /* =====================================
@@ -616,11 +616,11 @@
   display: flex;
   flex-direction: column;
 
-  padding: 32px;
+  min-height: 0;
+  overflow: hidden;
 
-  background: #ffffff;
+  padding: 25px;
 }
-
 /* Author */
 
 .post-author {
@@ -668,9 +668,9 @@
 }
 
 /* Description */
-
 .post-description {
-  padding-top: 28px;
+  flex-shrink: 0;
+  padding: 20px 0;
 }
 
 .post-description h2 {
@@ -691,33 +691,24 @@
   line-height: 1.7;
 }
 
-/* Like */
-
+/* Like button */
 .post-actions {
-  margin-top: auto;
-
-  padding-top: 24px;
-
-  border-top: 1px solid #eeeeee;
+  display: flex;
+  justify-content: flex-start;
+  margin-top: 15px;
 }
 
 .post-like {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 5px;
 
-  padding: 9px 13px;
+  padding: 5px 10px;
 
-  border: 1px solid #eeeeee;
-  border-radius: 6px;
+  border: 2px solid var(--black);
+  border-radius: 20px;
 
-  background: #fff0f0;
-
-  color: #555555;
-
-  font-family: inherit;
-  font-size: 14px;
-
+  background: transparent;
   cursor: pointer;
 
   transition:
@@ -821,6 +812,178 @@
   object-fit: cover;
 }
 
+/* Post details */
+.post-details {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 25px;
+}
+
+/* Description */
+.post-description {
+  padding: 20px 0;
+}
+
+.post-description h2 {
+  margin-bottom: 10px;
+}
+
+/* Comments */
+.post-comments {
+  display: flex;
+  flex-direction: column;
+
+  flex: 1;
+  min-height: 0;
+
+  border-top: 2px solid var(--black);
+  padding-top: 20px;
+}
+
+.post-comments h3 {
+  flex-shrink: 0;
+  margin-bottom: 15px;
+}
+
+/* Scrollable comments */
+.comments-list {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+
+  flex: 1;
+  min-height: 0;
+
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding-right: 5px;
+}
+
+/* Individual comment */
+.comment {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+/* Profile picture */
+.comment-avatar {
+  width: 35px;
+  height: 35px;
+  flex-shrink: 0;
+
+  border-radius: 50%;
+  overflow: hidden;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: var(--yellow);
+  border: 2px solid var(--black);
+
+  font-weight: bold;
+}
+
+.comment-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Comment content */
+.comment-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.comment-header {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px;
+
+  margin-bottom: 4px;
+}
+
+.comment-header strong {
+  font-size: 0.9rem;
+}
+
+.comment-header span {
+  font-size: 0.75rem;
+  opacity: 0.6;
+}
+
+.comment-body p {
+  margin: 0;
+  font-size: 0.9rem;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+/* Fixed comment form */
+.comment-form {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+
+  flex-shrink: 0;
+
+  padding-top: 15px;
+  margin-top: 10px;
+
+  border-top: 1px solid var(--black);
+}
+
+.comment-form textarea {
+  flex: 1;
+  min-width: 0;
+  min-height: 42px;
+  max-height: 100px;
+  resize: vertical;
+
+  padding: 10px;
+
+  border: 2px solid var(--black);
+  border-radius: 8px;
+
+  font: inherit;
+}
+
+.comment-form button {
+  flex-shrink: 0;
+  align-self: flex-end;
+  padding: 10px 18px;
+
+  border: 2px solid var(--black);
+  border-radius: 3px;
+
+  background: var(--yellow);
+  color: var(--black);
+
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.comment-form button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.comment-feedback {
+  font-size: 0.85rem;
+  margin-top: 8px;
+}
+
+.comments-loading,
+.comments-empty {
+  opacity: 0.6;
+  font-size: 0.9rem;
+}
+
 /* =====================================
    TABLET
 ===================================== */
@@ -873,11 +1036,6 @@
 
   .card-content h2 {
     font-size: 16px;
-  }
-
-  .add-button {
-    right: 18px;
-    bottom: 18px;
   }
 
   .post-modal {

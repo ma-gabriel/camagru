@@ -28,8 +28,14 @@
       </nav>
 
       <div class="header-actions">
-        <button class="icon-button" aria-label="Liked posts" id="button-top-right-likes" href="/likes">♡</button>
-
+        <button
+          class="icon-button"
+          aria-label="Liked posts"
+          id="button-top-right-likes"
+          href="/likes"
+        >
+          ♥
+        </button>
 
         <div class="account-menu">
           <button class="avatar-button" aria-label="Open account menu">
@@ -42,7 +48,11 @@
           </button>
 
           <div class="account-dropdown">
-            <a href="/account" class="dropdown-item" id="account-button-top-right">
+            <a
+              href="/account"
+              class="dropdown-item"
+              id="account-button-top-right"
+            >
               <span>♙</span>
               Account
             </a>
@@ -145,9 +155,6 @@
         <div class="folder-tab">ACCOUNT & SECURITY</div>
 
         <div class="folder-content">
-          <!-- =====================================
-           PASSWORD
-      ====================================== -->
           <div class="folder-section password-section">
             <div class="folder-section-icon">📧</div>
 
@@ -183,6 +190,15 @@
           <!-- Divider -->
 
           <div class="folder-divider"></div>
+          <div class="setting">
+            <label for="comment-notifications">
+              <strong>Comment notifications</strong>
+              <span>Receive an email when someone comments on your posts.</span>
+            </label>
+
+            <input type="checkbox" id="comment-notifications" checked />
+          </div>
+          <div class="folder-divider"></div>
 
           <!-- =====================================
            DELETE ACCOUNT
@@ -204,7 +220,11 @@
                 mail confirmation of course
               </p>
 
-              <button type="button" id="delete-button" class="folder-action-button delete-button">
+              <button
+                type="button"
+                id="delete-button"
+                class="folder-action-button delete-button"
+              >
                 Delete my account
                 <span>×</span>
               </button>

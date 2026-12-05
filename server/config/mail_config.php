@@ -120,3 +120,38 @@ Camagru
         implode("\r\n", $headers)
     );
 }
+
+function sendNewCommentEmail(string $email, string $username, string $post, string $comment, string $commenter): bool
+{
+    // Build reset URL
+    $link = getenv('APP_BASE_URL') ?: 'http://localhost:8000';
+
+    // Email
+    $subject = 'Camagru - New Comment';
+    $from = getenv('MAIL_FROM') ?: 'noreply@gaeym.com';
+    $message = "
+Hello $username,
+
+$commenter posted a comment on your post called $post:
+
+« $comment »
+
+see your posts at $link/collections
+
+Camagru
+";
+
+    $headers = [
+        "From: Camagru <$from>",
+        "Reply-To: $from",
+        "MIME-Version: 1.0",
+        "Content-Type: text/plain; charset=UTF-8"
+    ];
+
+    return mail(
+        $email,
+        $subject,
+        $message,
+        implode("\r\n", $headers)
+    );
+}

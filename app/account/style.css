@@ -672,7 +672,7 @@
   max-width: 400px;
   padding: 12px 15px;
   margin: 15px 0;
-  
+
   font-size: 14px;
   font-family: inherit;
   color: #333;
@@ -682,7 +682,9 @@
   border-radius: 8px;
 
   outline: none;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
 .new-email::placeholder {
@@ -697,6 +699,94 @@
 .new-email:disabled {
   background: #f5f5f5;
   cursor: not-allowed;
+}
+.setting {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+
+  padding: 18px 20px;
+
+  background: var(--yellow);
+  border: 3px solid var(--black);
+  border-radius: 10px;
+  box-shadow: 3px 3px 0 var(--black);
+}
+
+.setting label {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+
+  cursor: pointer;
+}
+
+.setting label strong {
+  font-size: 1rem;
+}
+
+.setting label span {
+  font-size: 0.85rem;
+  opacity: 0.75;
+}
+
+/* Checkbox */
+.setting input[type="checkbox"] {
+  appearance: none;
+  -webkit-appearance: none;
+
+  width: 46px;
+  height: 25px;
+  flex-shrink: 0;
+
+  background: #ccc;
+  border: 2px solid var(--black);
+  border-radius: 20px;
+
+  position: relative;
+  cursor: pointer;
+
+  transition: background 0.2s ease;
+}
+
+/* Toggle circle */
+.setting input[type="checkbox"]::before {
+  content: "";
+
+  position: absolute;
+  top: 2px;
+  left: 2px;
+
+  width: 17px;
+  height: 17px;
+
+  background: white;
+  border: 1px solid var(--black);
+  border-radius: 50%;
+
+  transition: transform 0.2s ease;
+}
+
+/* Enabled */
+.setting input[type="checkbox"]:checked {
+  background: #4caf50;
+}
+
+.setting input[type="checkbox"]:checked::before {
+  transform: translateX(21px);
+}
+
+/* Disabled */
+.setting input[type="checkbox"]:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Keyboard accessibility */
+.setting input[type="checkbox"]:focus-visible {
+  outline: 3px solid var(--black);
+  outline-offset: 4px;
 }
 
 /* =====================================
@@ -820,5 +910,14 @@
 
     padding-left: 17px;
     padding-right: 17px;
+  }
+
+  .setting {
+    padding: 14px;
+    gap: 12px;
+  }
+
+  .setting label span {
+    font-size: 0.8rem;
   }
 }
