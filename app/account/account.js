@@ -28,11 +28,6 @@ fetch("/_backend/account")
   })
   .catch(console.error);
 
-// Open file picker
-changePictureButton.addEventListener("click", () => {
-  pictureInput.click();
-});
-
 // Handle selected image
 pictureInput.addEventListener("change", async () => {
   const file = pictureInput.files[0];
