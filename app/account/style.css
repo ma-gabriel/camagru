@@ -790,10 +790,22 @@
 }
 
 /* =====================================
-   TABLET
+   MOBILE
 ===================================== */
 
 @media (max-width: 900px) {
+  .profile-content {
+    grid-template-columns: 1fr;
+
+    gap: 30px;
+  }
+
+  .profile-picture-section {
+    flex-direction: row;
+
+    justify-content: center;
+  }
+  
   .header {
     display: flex;
     justify-content: space-between;
@@ -812,7 +824,6 @@
     margin-left: auto;
   }
 }
-
 
 /* =====================================
    MOBILE

@@ -5,9 +5,7 @@ const emailForm = document.getElementById("email-change-form");
 const deleteButton = document.getElementById("delete-button");
 const changePictureButton = document.getElementById("change-picture-button");
 const pictureInput = document.getElementById("profile-picture-input");
-const commentNotifications = document.getElementById(
-  "comment-notifications"
-);
+const commentNotifications = document.getElementById("comment-notifications");
 
 import { showNotification } from "/notification.js";
 import { changePfp } from "/main.js";
@@ -42,8 +40,18 @@ pictureInput.addEventListener("change", async () => {
   if (!file) return;
 
   // Basic validation
-  if (!file.type.startsWith("image/")) {
-    showNotification("Please select an image.");
+  const allowedTypes = [
+    "image/jpeg",
+    "image/png",
+    "image/gif",
+    "image/webp",
+    "image/avif",
+  ];
+
+  if (!allowedTypes.includes(file.type)) {
+    showNotification(
+      "Unsupported image format. Please use JPEG, PNG, GIF, WebP or AVIF.",
+    );
     pictureInput.value = "";
     return;
   }
@@ -219,16 +227,13 @@ commentNotifications.addEventListener("change", async () => {
     if (!response.ok || !data.success) {
       throw new Error(data.error || "Could not update preference");
     }
-
   } catch (error) {
     console.error(error);
 
     commentNotifications.checked = previousValue;
 
     showNotification(error);
-
   } finally {
     commentNotifications.disabled = false;
   }
 });
-
