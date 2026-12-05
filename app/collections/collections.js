@@ -289,7 +289,7 @@ document.addEventListener("DOMContentLoaded", () => {
         }
       } catch (error) {
         console.error("Comment error:", error);
-        if (error == "Error: no valid session") disableSendMessage();
+        if (error == "Error: you're not connected") disableSendMessage();
         showNotification(error);
       } finally {
         button.disabled = false;
@@ -420,6 +420,7 @@ async function likePost(post) {
     post.UI.likes.textContent = `${post.liked_by_me ? "♥" : "♡"} ${post.likes}`;
     // post.UI.likes.classList.toggle("liked", post.liked_by_me);
     res = false;
+    showNotification(error);
   } finally {
     // post.UI.saveButton.disabled = false;
   }

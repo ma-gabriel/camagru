@@ -9,7 +9,7 @@ header('Content-Type: application/json');
 if (!isset($_SESSION['user_id'])) {
     echo json_encode([
         'success' => false,
-        'error' => 'no valid session'
+        'error' => "you're not connected"
     ]);
     exit;
 }
