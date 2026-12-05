@@ -502,6 +502,29 @@
   transform: rotate(15deg);
 }
 
+/* =====================================
+   TABLET
+===================================== */
+
+@media (max-width: 900px) {
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .nav {
+    display: none;
+  }
+
+  .logo {
+    margin-right: auto;
+  }
+
+  .header-actions {
+    margin-left: auto;
+  }
+}
 
 /* =====================================
    MOBILE

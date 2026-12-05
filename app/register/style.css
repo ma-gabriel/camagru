@@ -493,11 +493,30 @@
   transform: rotate(13deg);
 }
 
+
 /* =====================================
    TABLET
 ===================================== */
 
-@media (max-width: 800px) {
+@media (max-width: 900px) {
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .nav {
+    display: none;
+  }
+
+  .logo {
+    margin-right: auto;
+  }
+
+  .header-actions {
+    margin-left: auto;
+  }
+  
   .register-decoration {
     display: none;
   }

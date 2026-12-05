@@ -868,22 +868,22 @@ DISABLED TOOLS
 ===================================== */
 
 @media (max-width: 900px) {
-  .editor-board {
-    height: 700px;
-
-    grid-template-columns: minmax(0, 1fr) 160px;
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
   }
 
-  .editor-sidebar {
-    padding: 20px 10px 15px;
+  .nav {
+    display: none;
   }
 
-  .editor-tool-grid {
-    gap: 7px;
+  .logo {
+    margin-right: auto;
   }
 
-  .editor-board {
-    grid-template-columns: minmax(0, 1fr) 160px;
+  .header-actions {
+    margin-left: auto;
   }
 }
 

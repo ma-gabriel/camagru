@@ -121,20 +121,6 @@
 }
 
 /* =====================================
-   MOBILE
-===================================== */
-
-@media (max-width: 650px) {
-  .publish-paper {
-    padding: 40px 25px 45px 55px;
-  }
-
-  .publish-paper::before {
-    left: 35px;
-  }
-}
-
-/* =====================================
    HEADER
 ===================================== */
 
@@ -403,19 +389,26 @@
    TABLET
 ===================================== */
 
-@media (max-width: 850px) {
-  .publish-paper {
-    padding: 50px 45px 55px;
+@media (max-width: 900px) {
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
   }
 
-  .publish-content {
-    gap: 40px;
+  .nav {
+    display: none;
+  }
 
-    grid-template-columns:
-      minmax(0, 1fr)
-      minmax(280px, 0.85fr);
+  .logo {
+    margin-right: auto;
+  }
+
+  .header-actions {
+    margin-left: auto;
   }
 }
+
 
 /* =====================================
    MOBILE
