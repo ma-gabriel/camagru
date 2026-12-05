@@ -995,12 +995,22 @@
 ===================================== */
 
 @media (max-width: 900px) {
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
   .nav {
     display: none;
   }
 
-  .grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .logo {
+    margin-right: auto;
+  }
+
+  .header-actions {
+    margin-left: auto;
   }
 }
 
@@ -1024,15 +1034,12 @@
 
   .grid {
     width: 94%;
-
     columns: 2 150px;
-
     column-gap: 15px;
   }
 
   .card {
     margin-bottom: 20px;
-
     box-shadow: 5px 5px 0 var(--black);
   }
 
@@ -1044,32 +1051,93 @@
     font-size: 16px;
   }
 
+  /* POST MODAL */
   .post-modal {
-    padding: 15px;
+    padding: 10px;
+    align-items: center;
   }
 
   .post-viewer {
     width: 100%;
-    height: auto;
+    height: 94vh;
     max-height: 94vh;
 
     display: flex;
     flex-direction: column;
 
-    overflow-y: auto;
+    overflow: hidden;
   }
 
+  /* Image */
   .post-image {
-    height: 55vh;
-    min-height: 250px;
+    flex-shrink: 0;
+    height: 35vh;
+    min-height: 180px;
+    max-height: 300px;
   }
 
+  /* Scrollable content */
   .post-details {
-    padding: 24px;
+    flex: 1;
+    min-height: 0;
+
+    display: flex;
+    flex-direction: column;
+
+    overflow-y: auto;
+    overscroll-behavior: contain;
+
+    padding: 20px;
+  }
+
+  /* Description can scroll away naturally */
+  .post-description {
+    flex-shrink: 0;
+    padding: 20px 0;
   }
 
   .post-description h2 {
     font-size: 20px;
+  }
+
+  /* Comments */
+  .post-comments {
+    display: flex;
+    flex-direction: column;
+
+    flex: none;
+    min-height: 200px;
+
+    overflow: visible;
+    border-top: 2px solid var(--black);
+    padding-top: 20px;
+  }
+
+  .post-comments h3 {
+    flex-shrink: 0;
+    margin-bottom: 15px;
+  }
+
+  /* Let comments take their natural height */
+  .comments-list {
+    flex: none;
+    min-height: auto;
+    overflow: visible;
+
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  /* Comment form */
+  .comment-form {
+    flex-shrink: 0;
+    margin-top: 15px;
+    padding-top: 15px;
+  }
+
+  .comment-feedback {
+    flex-shrink: 0;
   }
 }
 
