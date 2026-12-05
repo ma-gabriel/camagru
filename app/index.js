@@ -1,4 +1,24 @@
+import { showNotification } from "/notification.js";
+
+function disableSendMessage() {
+  const commentInput = document.getElementById("comment-input");
+  const commentSubmit = document.getElementById("comment-submit");
+  commentInput.disabled = true;
+  commentSubmit.disabled = true;
+
+  commentInput.placeholder = "Login to comment";
+
+  commentInput.classList.add("not-connected");
+  commentSubmit.classList.add("not-connected");
+}
 document.addEventListener("DOMContentLoaded", () => {
+  const floatingAddButton = document.getElementById("floating-add-button");
+
+  floatingAddButton.removeAttribute("href");
+  floatingAddButton.addEventListener("click", () => {
+    if (sessionStorage.getItem("connected")) location.href = "/edit";
+    else location.href = "/login";
+  });
   // Configuration
   const POSTS_PER_PAGE = 16;
 
@@ -12,6 +32,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
   let hasMore = true;
   let isLoading = false;
+
+  if (!sessionStorage.getItem("connected")) {
+    disableSendMessage();
+  }
 
   // ==========================================
   // CREATE POST CARD
@@ -119,9 +143,7 @@ document.addEventListener("DOMContentLoaded", () => {
         params.append("last_id", lastId);
       }
 
-      const response = await fetch(
-        `/_backend/get_posts?${params.toString()}`,
-      );
+      const response = await fetch(`/_backend/get_posts?${params.toString()}`);
 
       if (!response.ok) {
         throw new Error("Failed to fetch posts.");
@@ -199,7 +221,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
       const input = document.getElementById("comment-input");
       const button = document.getElementById("comment-submit");
-      const feedback = document.getElementById("comment-feedback");
 
       const content = input.value.trim();
 
@@ -208,7 +229,6 @@ document.addEventListener("DOMContentLoaded", () => {
       const postId = currentCommentPostId;
 
       button.disabled = true;
-      feedback.textContent = "";
 
       try {
         const response = await fetch("/_backend/create_comment", {
@@ -245,19 +265,14 @@ document.addEventListener("DOMContentLoaded", () => {
         }
       } catch (error) {
         console.error("Comment error:", error);
-        feedback.textContent = "Couldn't publish your comment.";
+        if (error == "Error: no valid session") disableSendMessage();
+        showNotification(error);
       } finally {
         button.disabled = false;
       }
     });
 });
 
-const commentForm = document.getElementById("comment-form");
-const commentInput = document.getElementById("comment-input");
-const commentSubmit = document.getElementById("comment-submit");
-const commentFeedback = document.getElementById("comment-feedback");
-
-let currentPostId = null;
 let lastPost = null;
 document
   .getElementById("viewer-like")
@@ -265,11 +280,14 @@ document
     event.stopPropagation();
     const initialStatus = lastPost.liked_by_me ? "♥ " : "♡ ";
     const initialLikes = lastPost.likes;
-    document.getElementById("viewer-likes").textContent = lastPost.likes + (lastPost.liked_by_me ? -1 : 1);
-    document.getElementById("viewer-like").firstChild.textContent = lastPost.liked_by_me ? "♡ " : "♥ ";
+    document.getElementById("viewer-likes").textContent =
+      lastPost.likes + (lastPost.liked_by_me ? -1 : 1);
+    document.getElementById("viewer-like").firstChild.textContent =
+      lastPost.liked_by_me ? "♡ " : "♥ ";
     if ((await likePost(lastPost)) === false) {
       document.getElementById("viewer-likes").textContent = initialLikes;
-      document.getElementById("viewer-like").firstChild.textContent = initialStatus;
+      document.getElementById("viewer-like").firstChild.textContent =
+        initialStatus;
     }
   });
 function openPost(post) {
@@ -322,7 +340,9 @@ function openPost(post) {
 
   document.getElementById("viewer-description").textContent = post.description;
   document.getElementById("viewer-likes").textContent = post.likes;
-  document.getElementById("viewer-like").classList.toggle("liked", Number(post.liked_by_me) === 1);
+  document
+    .getElementById("viewer-like")
+    .classList.toggle("liked", Number(post.liked_by_me) === 1);
   document.getElementById("viewer-like").firstChild.textContent =
     Number(post.liked_by_me) === 1 ? "♥ " : "♡ ";
 

@@ -1,21 +1,8 @@
 <?php
 
-session_start();
 require_once 'config/create_db.php';
 
 header('Content-Type: application/json');
-
-// STEP 1: Check session
-
-if (!isset($_SESSION['user_id'])) {
-    http_response_code(401);
-
-    echo json_encode([
-        'success' => false,
-        'error' => 'no valid session'
-    ]);
-    exit;
-}
 
 // STEP 2: Receive post ID
 

@@ -10,6 +10,7 @@
     <script src="/main.js" type="module" defer></script>
     <script src="likes/likes.js" type="module" defer></script>
     <link rel="preload" as="image" href="/_pfp/no-account.png" />
+    <link rel="stylesheet" href="/notification.css" />
   </head>
 
   <body>
@@ -140,6 +141,21 @@
 
           <p id="comment-feedback" class="comment-feedback"></p>
         </div>
+      </div>
+    </div>
+    <!-- Notification Container -->
+    <div id="notification-container" aria-live="polite" aria-atomic="true">
+      <div id="notification" class="notification">
+        <div class="notification-icon" id="notification-icon">!</div>
+
+        <div class="notification-content">
+          <h3 id="notification-title">Oops!</h3>
+          <p id="notification-message">Something went wrong.</p>
+        </div>
+
+        <button class="notification-close" onclick="hideNotification()">
+          &times;
+        </button>
       </div>
     </div>
   </body>

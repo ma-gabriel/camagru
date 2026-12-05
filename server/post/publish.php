@@ -18,6 +18,16 @@ if (empty($title) || !isset($_FILES['image'])) {
     exit;
 }
 
+if (mb_strlen($_POST['title']) > 100) {
+    echo json_encode(['success' => false, 'error' => 'title must be 100 chars max']);
+    exit;
+}
+
+if (mb_strlen($_POST['description']) > 5000) {
+    echo json_encode(['success' => false, 'error' => 'description must be 5000 chars max']);
+    exit;
+}
+
 // STEP 4: Validate uploaded image
 $image = $_FILES['image'];
 if ($image['error'] !== UPLOAD_ERR_OK) {

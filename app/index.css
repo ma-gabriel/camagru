@@ -479,6 +479,12 @@
   transform: rotate(-4deg) scale(1.08);
 }
 
+.not-connected {
+  color: #000;
+  cursor: not-allowed !important;
+  pointer-events: none;
+}
+
 /* =====================================
    LITTLE DECORATIONS
 ===================================== */

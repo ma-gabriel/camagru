@@ -48,13 +48,44 @@ resetForm.addEventListener("submit", async (e) => {
     showMessage("Password must contain at least 8 characters.", "error");
     return;
   }
+  // Password strength validation (frontend only)
+  const passwordRules = [
+    {
+      test: /.{8,}/,
+      message: "Password must contain at least 8 characters.",
+    },
+    {
+      test: /[A-Z]/,
+      message: "Password must contain at least one uppercase letter.",
+    },
+    {
+      test: /[a-z]/,
+      message: "Password must contain at least one lowercase letter.",
+    },
+    {
+      test: /[0-9]/,
+      message: "Password must contain at least one number.",
+    },
+    {
+      test: /[^A-Za-z0-9]/,
+      message: "Password must contain at least one special character.",
+    },
+  ];
+
+  for (const rule of passwordRules) {
+    if (!rule.test.test(password.value)) {
+      showNotification(rule.message);
+      return;
+    }
+  }
 
   submitButton.disabled = true;
 
   showMessage("Updating your password...", "success");
 
   try {
-    const formData = new FormData(resetForm);
+    const formData = new FormData();
+    formData.append("password", password);
 
     const response = await fetch("/_backend/reset_password", {
       method: "POST",

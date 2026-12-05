@@ -1,3 +1,17 @@
+import { showNotification } from "/notification.js";
+
+function disableSendMessage() {
+  const commentInput = document.getElementById("comment-input");
+  const commentSubmit = document.getElementById("comment-submit");
+  commentInput.disabled = true;
+  commentSubmit.disabled = true;
+
+  commentInput.placeholder = "Login to comment";
+
+  commentInput.classList.add("not-connected");
+  commentSubmit.classList.add("not-connected");
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   // Configuration
   const POSTS_PER_PAGE = 16;
@@ -33,6 +47,10 @@ document.addEventListener("DOMContentLoaded", () => {
     img.loading = "lazy";
 
     imageWrapper.appendChild(img);
+
+    if (!sessionStorage.getItem("connected")) {
+      disableSendMessage();
+    }
 
     // Delete button
     const deleteButton = document.createElement("button");
@@ -271,19 +289,14 @@ document.addEventListener("DOMContentLoaded", () => {
         }
       } catch (error) {
         console.error("Comment error:", error);
-        feedback.textContent = "Couldn't publish your comment.";
+        if (error == "Error: no valid session") disableSendMessage();
+        showNotification(error);
       } finally {
         button.disabled = false;
       }
     });
 });
 
-const commentForm = document.getElementById("comment-form");
-const commentInput = document.getElementById("comment-input");
-const commentSubmit = document.getElementById("comment-submit");
-const commentFeedback = document.getElementById("comment-feedback");
-
-let currentPostId = null;
 let lastPost = null;
 document
   .getElementById("viewer-like")

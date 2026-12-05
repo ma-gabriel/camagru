@@ -26,16 +26,35 @@ if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
     respond(['success' => false, 'error' => 'invalid_email']);
 }
 
-if ($username === '' || mb_strlen($username) > 30) {
-    respond(['success' => false, 'error' => 'invalid_username']);
+if (mb_strlen($email) > 256) {
+    respond(['success' => false, 'error' => 'Email max size 256 characters']);
 }
+
+if ($username === '' || mb_strlen($username) > 30) {
+    respond(['success' => false, 'error' => 'Username must be between 1 and 30 chars long']);
+}
+
+if (!preg_match('/^[a-zA-Z0-9._-]+$/', $username)) {
+    respond(['success' => false, 'error' => "Only digits, letters, '_', '-' or '.'"]);
+}
+
 
 if (strlen($plainPassword) < 8) {
-    respond(['success' => false, 'error' => 'password_too_short']);
+    respond(['success' => false, 'error' => 'password too short']);
 }
 
-if (strlen($plainPassword) > 4096) {
-    respond(['success' => false, 'error' => 'password_too_long']);
+function validatePassword(string $password) {
+    return
+        strlen($password) >= 8 &&
+        strlen($password) <= 128 &&
+        preg_match('/[a-z]/', $password) &&
+        preg_match('/[A-Z]/', $password) &&
+        preg_match('/[0-9]/', $password) &&
+        preg_match('/[^a-zA-Z0-9]/', $password);
+}
+
+if (!validatePassword($plainPassword)) {
+    respond(['success' => false, 'error' => 'password invalid']);
 }
 
 $pepper = getenv('PASSWORD_PEPPER') ?: '';

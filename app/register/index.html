@@ -28,8 +28,14 @@
       </nav>
 
       <div class="header-actions">
-        <button class="icon-button" aria-label="Liked posts" id="button-top-right-likes" href="/likes">♥</button>
-
+        <button
+          class="icon-button"
+          aria-label="Liked posts"
+          id="button-top-right-likes"
+          href="/likes"
+        >
+          ♥
+        </button>
 
         <div class="account-menu">
           <button class="avatar-button" aria-label="Open account menu">
@@ -88,6 +94,7 @@
               id="username"
               name="username"
               placeholder="Choose a username"
+              maxlength="30"
               autocomplete="username"
               required
             />
@@ -115,6 +122,7 @@
               name="password"
               placeholder="Create a password"
               autocomplete="new-password"
+              maxlength="128"
               required
             />
           </div>
@@ -128,6 +136,7 @@
               name="password_confirmation"
               placeholder="Type it again"
               autocomplete="new-password"
+              maxlength="128"
               required
             />
           </div>

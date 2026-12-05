@@ -14,11 +14,15 @@ function respond(int $status, array $data): void
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     respond(405, ['success' => false, 'error' => 'method not allowed']);
-} // Check authentication 
+}
+
+// Check authentication 
 $userId = $_SESSION['user_id'] ?? null;
 if (!$userId) {
     respond(401, ['success' => false, 'error' => 'unauthorized']);
-} // Retrieve input 
+}
+
+// Retrieve input 
 $newEmail = $_POST['new_email'] ?? '';
 if (!is_string($newEmail)) {
     respond(400, ['success' => false, 'error' => 'invalid email']);
@@ -26,7 +30,13 @@ if (!is_string($newEmail)) {
 $newEmail = strtolower(trim($newEmail));
 if (!filter_var($newEmail, FILTER_VALIDATE_EMAIL)) {
     respond(400, ['success' => false, 'error' => 'invalid email']);
-} // Application URL
+}
+
+if (mb_strlen($newEmail) > 256) {
+    respond(400, ['success' => false, 'error' => 'Email max size 256 characters']);
+}
+
+// Application URL
 $appUrl = getenv('APP_BASE_URL');
 if (!$appUrl) {
     error_log('APP_BASE_URL is not configured.');

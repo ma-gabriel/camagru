@@ -439,6 +439,12 @@
   margin-bottom: 15px;
 }
 
+.not-connected {
+  color: #000;
+  cursor: not-allowed !important;
+  pointer-events: none;
+}
+
 /* =====================================
    LITTLE DECORATIONS
 ===================================== */

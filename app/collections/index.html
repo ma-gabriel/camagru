@@ -151,5 +151,20 @@
         </div>
       </div>
     </div>
+    <!-- Notification Container -->
+    <div id="notification-container" aria-live="polite" aria-atomic="true">
+      <div id="notification" class="notification">
+        <div class="notification-icon" id="notification-icon">!</div>
+
+        <div class="notification-content">
+          <h3 id="notification-title">Oops!</h3>
+          <p id="notification-message">Something went wrong.</p>
+        </div>
+
+        <button class="notification-close" onclick="hideNotification()">
+          &times;
+        </button>
+      </div>
+    </div>
   </body>
 </html>

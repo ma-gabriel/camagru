@@ -50,7 +50,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       return;
     }
     const response = await fetch("/_backend/confirm_account_deletion", {
-      method: "POST",
+      method: "DELETE",
       headers: {
         "Content-Type": "application/x-www-form-urlencoded",
       },

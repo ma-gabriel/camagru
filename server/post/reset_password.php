@@ -23,7 +23,6 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 // Retrieve input
 $token = $_POST['token'] ?? '';
 $password = $_POST['password'] ?? '';
-$confirmPassword = $_POST['confirm_password'] ?? '';
 
 // Validate token
 if (!is_string($token) || !preg_match('/^[a-f0-9]{64}$/', $token)) {
@@ -34,18 +33,25 @@ if (!is_string($token) || !preg_match('/^[a-f0-9]{64}$/', $token)) {
 }
 
 // Validate passwords
-if (!is_string($password) || !is_string($confirmPassword)) {
+if (!is_string($password)) {
     respond(400, [
         'success' => false,
         'error' => 'invalid_password'
     ]);
 }
 
-if ($password !== $confirmPassword) {
-    respond(400, [
-        'success' => false,
-        'error' => 'passwords_do_not_match'
-    ]);
+function validatePassword(string $password) {
+    return
+        strlen($password) >= 8 &&
+        strlen($password) <= 128 &&
+        preg_match('/[a-z]/', $password) &&
+        preg_match('/[A-Z]/', $password) &&
+        preg_match('/[0-9]/', $password) &&
+        preg_match('/[^a-zA-Z0-9]/', $password);
+}
+
+if (!validatePassword($password)) {
+    respond(400, ['success' => false, 'error' => 'password invalid']);
 }
 
 if (strlen($password) < 8 || strlen($password) > 1024) {

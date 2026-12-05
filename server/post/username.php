@@ -20,21 +20,15 @@ if (!isset($_SESSION['user_id'])) {
 
 $nickname = trim($_POST['nickname'] ?? '');
 
-if (empty($nickname)) {
-    echo json_encode([
-        'success' => false,
-        'error' => 'empty_nickname'
-    ]);
+// STEP 3: Validate nickname length
+
+if ($nickname === '' || mb_strlen($nickname) > 30) {
+    echo json_encode(['success' => false, 'error' => 'Username must be between 1 and 30 chars long']);
     exit;
 }
 
-// STEP 3: Validate nickname length
-
-if (mb_strlen($nickname) > 30) {
-    echo json_encode([
-        'success' => false,
-        'error' => 'username too long'
-    ]);
+if (!preg_match('/^[a-zA-Z0-9._-]+$/', $nickname)) {
+    echo json_encode(['success' => false, 'error' => "Only digits, letters, '_', '-' or '.'"]);
     exit;
 }
 
